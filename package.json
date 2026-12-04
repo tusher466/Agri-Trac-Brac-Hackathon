@@ -1,5 +1,6 @@
 {
-  "name": "brac-hackathon",
+  "name": "dokanpilot",
+  "description": "DokanPilot — Your dokan's AI manager (Phase 1 static prototype, simulated data only)",
   "private": true,
   "version": "0.0.0",
   "type": "module",
