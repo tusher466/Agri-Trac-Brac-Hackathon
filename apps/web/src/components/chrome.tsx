@@ -96,11 +96,52 @@ export const Chrome: React.FC<{page:Page; setPage:(p:Page)=>void; children:React
 
       <main className="flex-1">{children}</main>
 
-      <footer className="mx-3 md:mx-6 mt-16 rounded-t-[24px] bg-white border border-black/[0.06] shadow-[0_-8px_32px_rgba(14,59,38,0.04)]">
-        <div className="section-pad py-10 text-sm text-muted">
-          <div className="flex flex-wrap gap-10 justify-between">
-            <div className="max-w-md"><div className="flex items-center gap-2"><div className="w-8 h-8 rounded-lg bg-primaryDeep text-white grid place-items-center font-bold">ফ</div><p className="font-display font-bold text-ink text-[18px]">FosolGhori</p></div><p className="mt-3 leading-relaxed">Plant right. Harvest right. Sell right. Release-grade agritech. All data synthetic, labelled.</p><div className="flex gap-2 mt-4"><span className="px-2.5 py-1 rounded-full bg-sky/10 border border-sky/20 text-sky text-xs">Synthetic</span><span className="px-2.5 py-1 rounded-full bg-ai/10 border border-ai/20 text-ai text-xs">Simulation</span></div></div>
-            <div className="flex gap-10 text-[13px]"><div><p className="font-bold text-ink mb-2">Product</p><p className="leading-7">Observatory<br/>Planner<br/>Radar<br/>Lots<br/>Storage</p></div><div><p className="font-bold text-ink mb-2">Info</p><p className="leading-7">SDG 2.3,12.3,2.c<br/>Privacy · Terms<br/>AI disclosure</p></div></div>
+      <footer className="mt-20 bg-[#0E3B26] text-[#EAF5EE] relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(600px_300px_at_20%_0%,rgba(79,209,139,0.12),transparent),radial-gradient(500px_300px_at_90%_20%,rgba(242,169,0,0.10),transparent)]"/>
+        <div className="relative section-pad py-12">
+          <div className="grid md:grid-cols-4 gap-10">
+            <div className="md:col-span-1">
+              <div className="flex items-center gap-2.5"><div className="w-9 h-9 rounded-xl bg-white text-[#0E3B26] grid place-items-center font-display font-[800] text-[18px] shadow">ফ</div><div><p className="font-display font-bold text-[18px] leading-none">FosolGhori</p><p className="text-[11px] opacity-70 -mt-0.5">ফসলঘড়ি · Release-grade</p></div></div>
+              <p className="mt-4 text-[13px] leading-relaxed opacity-80 max-w-[32ch]">Plant right. Harvest right. Sell right. Coordinating harvests across Bangladesh to prevent gluts, cut waste, stabilize prices. All data synthetic, labelled, simulation clearly marked.</p>
+              <div className="flex gap-2 mt-5"><span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px]">Synthetic data</span><span className="px-2.5 py-1 rounded-full bg-[#9A9AFF]/20 border border-white/15 text-[11px]">Simulation</span></div>
+              <div className="flex gap-2 mt-5">
+                <button onClick={()=>window.open('https://github.com','_blank')} className="w-8 h-8 rounded-full bg-white/10 border border-white/15 grid place-items-center hover:bg-white/20 transition-colors">⌖</button>
+                <button onClick={()=>alert('Newsletter mock — synthetic, no real email collected.')} className="w-8 h-8 rounded-full bg-white/10 border border-white/15 grid place-items-center hover:bg-white/20">✉</button>
+                <button onClick={()=>setPage('impact')} className="w-8 h-8 rounded-full bg-white/10 border border-white/15 grid place-items-center hover:bg-white/20">↗</button>
+              </div>
+            </div>
+            <div>
+              <p className="font-bold text-white text-[13px] tracking-wide">Product — all workable</p>
+              <div className="mt-4 grid gap-2 text-[13px]">
+                <button onClick={()=>setPage('observatory')} className="text-left opacity-70 hover:opacity-100 hover:text-white transition-all flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-growth"/>Observatory — glut map</button>
+                <button onClick={()=>setPage('planner')} className="text-left opacity-70 hover:opacity-100 hover:text-white transition-all flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-growth"/>Plant Planner — voice</button>
+                <button onClick={()=>setPage('radar')} className="text-left opacity-70 hover:opacity-100 hover:text-white flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-harvest"/>Price Radar — fan</button>
+                <button onClick={()=>setPage('lots')} className="text-left opacity-70 hover:opacity-100 hover:text-white flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-sky"/>Lots & Match — pooled</button>
+                <button onClick={()=>setPage('storage')} className="text-left opacity-70 hover:opacity-100 hover:text-white flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-white"/>Storage Map — original BD</button>
+                <button onClick={()=>setPage('simlab')} className="text-left opacity-70 hover:opacity-100 hover:text-white flex items-center gap-2"><span className="w-1 h-1 rounded-full bg-ai"/>Simulation Lab</button>
+              </div>
+            </div>
+            <div>
+              <p className="font-bold text-white text-[13px] tracking-wide">Info & SDG</p>
+              <div className="mt-4 grid gap-2 text-[13px]">
+                <button onClick={()=>setPage('impact')} className="text-left opacity-70 hover:opacity-100">SDG 2.3,12.3,2.c — Impact</button>
+                <button onClick={()=>alert('Privacy — synthetic data only, no real personal data. k-anon ≥20. Mock.')} className="text-left opacity-70 hover:opacity-100">Privacy · Synthetic only</button>
+                <button onClick={()=>alert('Terms — prototype, no real transactions. MIT licensed.')} className="text-left opacity-70 hover:opacity-100">Terms · MIT</button>
+                <button onClick={()=>alert('AI disclosure — LLM only as explainer, deterministic fallback, model cards in docs/evals Phase2.')} className="text-left opacity-70 hover:opacity-100">AI disclosure · Explainable</button>
+                <button onClick={()=>setPage('marketing')} className="text-left opacity-70 hover:opacity-100">Home · Crop Clock</button>
+              </div>
+            </div>
+            <div>
+              <p className="font-bold text-white text-[13px] tracking-wide">Phase 1 status</p>
+              <div className="mt-4 p-3 rounded-[12px] bg-white/10 border border-white/15 text-[11px] leading-relaxed">
+                <p>Phase 1 only — static frontend + docs before Dec 11 12PM Asia/Dhaka per rulebook.</p><p className="mt-2 opacity-70">Backend, DB, API, ML, sim work begins Dec 11. No api/ml/sim/database folders now.</p>
+                <button onClick={()=>setPage('impact')} className="mt-3 w-full rounded-full bg-white text-[#0E3B26] text-[11px] font-bold py-2 hover:bg-[#F6F4EC] transition-colors">See Impact → backend preview</button>
+              </div>
+              <p className="text-[10px] opacity-50 mt-4">© 2026 FosolGhori Team · MIT · Built with Manrope, Hind Siliguri, Bricolage Grotesque, JetBrains Mono · Framer Motion</p>
+            </div>
+          </div>
+          <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap justify-between gap-3 text-[11px] opacity-60">
+            <span>Plant right. Harvest right. Sell right. — ঠিক ফসল, ঠিক সময়, ঠিক দাম।</span><span>All data synthetic & labelled · Simulation labelled · No real farmer data</span>
           </div>
         </div>
       </footer>

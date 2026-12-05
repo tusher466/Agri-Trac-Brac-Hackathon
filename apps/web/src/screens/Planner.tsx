@@ -95,7 +95,7 @@ export const Planner: React.FC = () => {
                 <p className="text-xs text-muted uppercase font-bold">Market window</p>
                 <p className="text-sm font-semibold mt-2">W+11 to W+15 harvest · Tk 85/kg avg fan</p>
                 <p className="text-xs text-muted mt-2">Storage fallback: Faridpur Sadar Himghar 150t free, 13 Tk/t/day.</p>
-                <button className="btn-secondary w-full mt-3 py-2 text-sm">Book storage →</button>
+                <button onClick={()=>alert('Faridpur Sadar Himghar — 150t free, Tk 13/t/day, 0-4°C, 24h backup. Booking mock confirmed for 0.4t 18 days.')} className="btn-secondary w-full mt-3 py-2 text-sm rounded-full">Book storage →</button>
               </div>
             </div>
 
@@ -155,8 +155,8 @@ export const Planner: React.FC = () => {
             <p className="text-muted mt-1">Profit = (P50 yield × P50 price − input) × land. Band P10/P90 shown. Data synthetic, not real price. Farmer retains decision right. Alternatives always shown.</p>
           </div>
 
-          <button className="btn-primary w-full mt-4">Confirm mustard plan + storage</button>
-          <button className="btn-secondary w-full mt-2">Share via SMS (mock IVR)</button>
+          <button onClick={()=>{ alert(`✅ Mustard plan confirmed for ${FARMER_PLAN.farmer} — 3 bigha mustard, profit Tk ${FARMER_PLAN.primary.profit.toLocaleString()} (P10-P90). Village quota updated ${FARMER_PLAN.villageQuota.remaining-3} left. Storage Faridpur Sadar Himghar booked mock 0.4t. Synthetic, no real transaction.`); }} className="btn-primary w-full mt-4 rounded-full py-3 font-bold shadow-[0_6px_16px_rgba(30,122,70,0.22)]">Confirm mustard plan + storage</button>
+          <button onClick={()=>{ alert(`📱 SMS sent (mock IVR) to ${FARMER_PLAN.farmer}: Your mustard plan — Tk ${FARMER_PLAN.primary.profit.toLocaleString()} expected, W+11 harvest, storage booked. Call 16250 for voice. Synthetic.`); }} className="btn-secondary w-full mt-2 rounded-full py-3 font-semibold border-black/10 hover:bg-[#0E3B26] hover:text-white transition-all">Share via SMS (mock IVR)</button>
         </Card>
       </div>
     </div>

@@ -32,11 +32,11 @@ export const Radar: React.FC = () => {
 
   return (
     <div className="section-pad py-8">
-      <div className="flex flex-wrap justify-between gap-4">
+      <div className="flex flex-wrap justify-between gap-4 items-start">
         <SectionTitle kicker="Price Radar" title="দামের পূর্বাভাস — সামনে কী হতে পারে?" subtitle="Fan chart with P10/P50/P90 bands, actuals for past weeks. What-if slider simulates diverting portion to storage or alternative crop pull. All synthetic, disclosure shown." />
         <div className="flex gap-2">
-          <Chip variant="synthetic">Synthetic PRICE_FAN_ONION</Chip>
-          <Chip variant="simulation">Simulation fan</Chip>
+          <div className="bg-[#EFF6FF] border border-[#BFDBFE] rounded-[10px] px-3 py-1.5 text-[11px] font-semibold text-[#1D4ED8] shadow-sm flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"/>PRICE_FAN_ONION · synthetic</div>
+          <div className="bg-[#F5F3FF] border border-[#DDD6FE] rounded-full px-3 py-1.5 text-[11px] font-semibold text-[#5B5BF0] shadow-[0_2px_10px_rgba(91,91,240,0.12)]">Simulation fan · P10-P90</div>
         </div>
       </div>
 

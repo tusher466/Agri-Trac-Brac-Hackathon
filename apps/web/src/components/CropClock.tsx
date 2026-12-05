@@ -79,24 +79,24 @@ export const CropClock: React.FC = ()=>{
 
           {/* Crop arcs with draw animation */}
           {CROPS.map((c, idx)=>{
-            const baseRadius=112 - idx*13;
-            const radius = baseRadius < 70 ? 70 + (idx%2)*7 : baseRadius;
+            const baseRadius=118 - idx*12; // bigger gap to avoid center overlap
+            const radius = baseRadius < 82 ? 82 + (idx%2)*5 : baseRadius; // min 82, never overlap 52 center + stroke
             const isActive = activeId===c.id;
             const span = c.startDay>c.endDay ? (365 - c.startDay + c.endDay) : (c.endDay - c.startDay);
             const startAng = (c.startDay/365)*360 -90;
             const bgEndAng = startAng + (span/365)*360;
-            const progress = 0.66 + (idx*0.06)%0.26;
+            const progress = 0.68 + (idx*0.05)%0.22;
             const activeEndAng = startAng + (span/365)*360 * progress;
             const bgE = polar(bgEndAng, radius);
             return (
               <g key={c.id} onMouseEnter={()=>setActiveId(c.id)} className="cursor-pointer">
-                <path d={arcPath(startAng, bgEndAng, radius)} fill="none" stroke={c.color} strokeWidth={isActive?10:6} opacity={0.14} strokeLinecap="round"/>
-                <path d={arcPath(startAng, activeEndAng, radius)} fill="none" stroke={c.color} strokeWidth={isActive?10:6} opacity={isActive?0.95:0.75} strokeLinecap="round"/>
-                <motion.g initial={{scale:0}} animate={{scale:1}} transition={{delay:0.8+idx*0.1, type:"spring", stiffness:340}}>
-                  <circle cx={polar(activeEndAng, radius).x} cy={polar(activeEndAng, radius).y} r={isActive?6:4} fill="white" stroke={c.color} strokeWidth={2.2}/>
-                  <circle cx={polar(activeEndAng, radius).x} cy={polar(activeEndAng, radius).y} r={isActive?2.4:1.2} fill={c.color}/>
+                <path d={arcPath(startAng, bgEndAng, radius)} fill="none" stroke={c.color} strokeWidth={isActive?8:4.5} opacity={0.13} strokeLinecap="round"/>
+                <path d={arcPath(startAng, activeEndAng, radius)} fill="none" stroke={c.color} strokeWidth={isActive?8:4.5} opacity={isActive?0.94:0.68} strokeLinecap="round"/>
+                <motion.g initial={{scale:0}} animate={{scale:1}} transition={{delay:0.9+idx*0.1, type:"spring", stiffness:360, damping:22}}>
+                  <circle cx={polar(activeEndAng, radius).x} cy={polar(activeEndAng, radius).y} r={isActive?5.5:3.6} fill="white" stroke={c.color} strokeWidth={2}/>
+                  <circle cx={polar(activeEndAng, radius).x} cy={polar(activeEndAng, radius).y} r={isActive?2.2:1.1} fill={c.color}/>
                 </motion.g>
-                <motion.text initial={{opacity:0, x:-4}} animate={{opacity:1, x:0}} transition={{delay:1+idx*0.08}} x={bgE.x + (bgE.x>200?14:-14)} y={bgE.y} fontSize={isActive?12:11} fontWeight={isActive?700:600} fill={c.color} textAnchor={bgE.x>200?"start":"end"} dominantBaseline="middle" className="select-none" style={{filter:isActive?'drop-shadow(0 1px 3px rgba(255,255,255,0.95))':undefined}}>{c.nameBn}</motion.text>
+                <motion.text initial={{opacity:0, x:-4}} animate={{opacity:1, x:0}} transition={{delay:1.1+idx*0.08}} x={bgE.x + (bgE.x>200?12:-12)} y={bgE.y} fontSize={isActive?11.5:10.5} fontWeight={isActive?700:600} fill={c.color} textAnchor={bgE.x>200?"start":"end"} dominantBaseline="middle" className="select-none">{c.nameBn}</motion.text>
               </g>
             );
           })}
@@ -123,40 +123,60 @@ export const CropClock: React.FC = ()=>{
         </div>
       </div>
 
-      {/* TODAY card — beautiful, animated, informationful */}
-      <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:0.7, delay:0.6, ease:[0.22,1,0.36,1]}} className="mt-8 w-full bg-white rounded-[18px] shadow-[0_16px_40px_rgba(14,59,38,0.14),0_0_0_1px_rgba(0,0,0,0.06)] border border-black/[0.06] overflow-hidden">
-        <div className="px-5 pt-4 flex items-center justify-between">
-          <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-muted">TODAY IN CLOCK</p>
-          <motion.span animate={{scale:[1,1.05,1]}} transition={{duration:2, repeat:Infinity}} className="flex items-center gap-1.5 text-[10px] px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"/>Live {shortTime} · W{week}</motion.span>
-        </div>
-        <div className="px-5 mt-3">
-          <motion.p initial={{x:-6, opacity:0}} animate={{x:0, opacity:1}} transition={{delay:0.7}} className="font-display font-[800] text-[17px] leading-[1.25]">পেঁয়াজ রোপণ শেষ, সরিষা শুরু</motion.p>
-          <p className="text-[11px] text-muted mt-1">Onion sowing ends — mustard window opens now. Best action for Faridpur.</p>
-          <div className="mt-3 grid grid-cols-3 gap-2">
-            <motion.div whileHover={{y:-2}} className="bg-[#F6F4EC] rounded-[12px] border border-black/5 p-2.5 shadow-sm"><p className="text-[8px] uppercase font-bold text-muted tracking-wide">📅 Week · Progress</p><p className="text-[13px] font-bold mt-1">W{week} · {Math.round((doy/365)*100)}%</p><p className="text-[9px] text-muted">Day {doy}/365 · {bnDate}</p></motion.div>
-            <motion.div whileHover={{y:-2}} className="bg-[#F6F4EC] rounded-[12px] border border-black/5 p-2.5 shadow-sm"><p className="text-[8px] uppercase font-bold text-muted">🌱 Soil & Water</p><p className="text-[13px] font-bold mt-1">Loam · Low</p><p className="text-[9px] text-muted">দোআঁশ · পানি কম</p></motion.div>
-            <motion.div whileHover={{y:-2}} className="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-[12px] border border-amber-200 p-2.5 shadow-sm"><p className="text-[8px] uppercase font-bold text-amber-700">✅ Optimal · Profit</p><p className="text-[13px] font-bold mt-1 text-amber-900">Mustard 75d</p><p className="text-[9px] text-amber-700">Tk 48.6k · Risk medium</p></motion.div>
+      {/* TODAY card — no empty left space, filled, good shape, informationful for anyone */}
+      <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:0.7, delay:0.6, ease:[0.22,1,0.36,1]}} className="mt-8 w-full bg-white rounded-[20px] shadow-[0_16px_40px_rgba(14,59,38,0.14),0_0_0_1px_rgba(0,0,0,0.06)] border border-black/[0.06] overflow-hidden grid grid-cols-[68px_1fr]">
+        {/* Left fill — no empty space, illustration + progress */}
+        <div className="bg-gradient-to-b from-[#0E3B26] to-[#1E7A46] p-3 flex flex-col items-center justify-between text-white">
+          <div className="w-10 h-10 rounded-[12px] bg-white/15 border border-white/20 grid place-items-center text-[20px] backdrop-blur">🌼</div>
+          <div className="flex flex-col items-center gap-2 mt-4">
+            <div className="w-12 h-12 rounded-full border-[3px] border-white/20 grid place-items-center relative">
+              <motion.div className="absolute inset-0 rounded-full border-[3px] border-harvest" initial={{rotate:-90}} animate={{rotate:-90 + (doy/365)*360}} transition={{duration:1.2}} style={{borderTopColor:'transparent', borderRightColor:'transparent'}}/>
+              <span className="text-[11px] font-bold">{Math.round((doy/365)*100)}%</span>
+            </div>
+            <p className="text-[9px] uppercase tracking-wide opacity-70 font-bold">Season</p>
+            <p className="text-[10px] font-mono">W{week}</p>
           </div>
-          <motion.div initial={{opacity:0}} animate={{opacity:1}} transition={{delay:0.9}} className="mt-3 bg-[#F9FAFB] rounded-[12px] border border-black/5 p-3">
-            <p className="text-[11px] font-bold">Why? Understand in 3 points — anyone can see:</p>
-            <ul className="text-[11px] text-muted mt-2 space-y-1.5 list-disc pl-4 leading-relaxed">
-              <li><span className="font-semibold text-ink bg-growth/10 px-1.5 py-0.5 rounded">Mustard optimal</span> — low water 75d, cost Tk12k less, profit +Tk48k, village quota 72/120 left</li>
-              <li><span className="font-semibold text-glut bg-glut/10 px-1.5 py-0.5 rounded">Onion glut 1.42x</span> — Faridpur & Rajbari +42% acreage, price crash -34% in 14w, loss if plant now</li>
-              <li>Coordination bonus — timely sowing avoids rot 18%→5% waste, truck pooled cost 40% less</li>
+          <div className="mt-auto text-center">
+            <p className="text-[9px] uppercase opacity-60">Live</p>
+            <p className="text-[10px] font-mono font-bold bg-white/15 rounded-full px-2 py-1 mt-1">{shortTime}</p>
+          </div>
+        </div>
+
+        {/* Right content — fills left empty space, informationful */}
+        <div className="p-4">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-muted">TODAY IN CLOCK</p>
+            <motion.span animate={{scale:[1,1.05,1]}} transition={{duration:2, repeat:Infinity}} className="flex items-center gap-1 text-[9px] px-2 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold"><span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse"/>Live · Understandable</motion.span>
+          </div>
+          <p className="font-display font-[800] text-[15px] leading-[1.25] mt-2.5">পেঁয়াজ রোপণ শেষ, সরিষা শুরু</p>
+          <p className="text-[10px] text-muted mt-1 leading-snug">Onion sowing ends — mustard window opens now. Best action for Faridpur. Anyone can understand: green = safe, red = risk, % = season done.</p>
+
+          <div className="mt-3 grid grid-cols-3 gap-1.5">
+            <div className="bg-[#F6F4EC] rounded-[10px] border border-black/5 p-2"><p className="text-[8px] uppercase font-bold text-muted">📅 Week</p><p className="text-[11px] font-bold mt-1">W{week} · {Math.round((doy/365)*100)}%</p><p className="text-[8px] text-muted">Day {doy}/365</p></div>
+            <div className="bg-[#F6F4EC] rounded-[10px] border border-black/5 p-2"><p className="text-[8px] uppercase font-bold text-muted">🌱 Soil</p><p className="text-[11px] font-bold mt-1">Loam · Low</p><p className="text-[8px] text-muted">দোআঁশ</p></div>
+            <div className="bg-amber-50 rounded-[10px] border border-amber-200 p-2"><p className="text-[8px] uppercase font-bold text-amber-700">✅ Profit</p><p className="text-[11px] font-bold mt-1 text-amber-900">Mustard 75d</p><p className="text-[8px] text-amber-700">Tk 48.6k</p></div>
+          </div>
+
+          <div className="mt-2.5 bg-[#F9FAFB] rounded-[10px] border border-black/5 p-2.5">
+            <p className="text-[10px] font-bold">3 points — easy:</p>
+            <ul className="text-[10px] text-muted mt-1 space-y-1 list-disc pl-3 leading-snug">
+              <li><b className="text-ink">Mustard</b> low water 75d +Tk48k, quota 72/120</li>
+              <li><b className="text-glut">Onion glut 1.42x</b> Faridpur +42%, price -34% 14w</li>
+              <li>Pooling saves 40% cost, waste 18%→5%</li>
             </ul>
-          </motion.div>
-          <div className="flex flex-wrap gap-2 mt-3.5">
-            <motion.span whileHover={{scale:1.05}} className="px-3 py-1.5 rounded-full border border-red-200 bg-red-50 text-[#D9593B] text-[11px] font-bold shadow-sm">▲ Glut risk: Onion 1.42x</motion.span>
-            <motion.span whileHover={{scale:1.05}} className="px-3 py-1.5 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800 text-[11px] font-bold shadow-sm">● Safe: Mustard 0.92x</motion.span>
-            <motion.span animate={{scale:[1,1.06,1]}} transition={{duration:1.8, repeat:Infinity}} className="px-3 py-1.5 rounded-full bg-[#0E3B26] text-white text-[11px] font-bold shadow-[0_4px_12px_rgba(14,59,38,0.24)]">⏱ {timeStr} · Live</motion.span>
+          </div>
+
+          <div className="flex flex-wrap gap-1 mt-2.5">
+            <span className="px-2 py-1 rounded-full bg-red-50 border border-red-200 text-[#D9593B] text-[9px] font-bold">▲ Glut Onion</span>
+            <span className="px-2 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[9px] font-bold">● Safe Mustard</span>
+            <span className="px-2 py-1 rounded-full bg-[#0E3B26] text-white text-[9px] font-bold">⏱ {timeStr}</span>
+          </div>
+
+          <div className="mt-3">
+            <div className="h-1.5 bg-[#F6F4EC] rounded-full overflow-hidden"><motion.div initial={{width:0}} animate={{width:`${(doy/365)*100}%`}} transition={{duration:1.2}} className="h-full bg-gradient-to-r from-primary to-harvest rounded-full"/></div>
+            <div className="flex justify-between text-[8px] text-muted mt-1 font-mono"><span>Jan</span><span className="font-bold text-ink">Today {Math.round((doy/365)*100)}%</span><span>Dec</span></div>
           </div>
         </div>
-        <div className="px-5 mt-4">
-          <div className="h-2 bg-[#F6F4EC] rounded-full overflow-hidden"><motion.div initial={{width:0}} animate={{width:`${(doy/365)*100}%`}} transition={{duration:1.4, ease:[0.22,1,0.36,1]}} className="h-full bg-gradient-to-r from-primary via-harvest to-glut rounded-full"/></div>
-          <div className="flex justify-between text-[10px] text-muted mt-1.5 font-mono"><span>Jan 01</span><span className="font-bold text-ink">Today {Math.round((doy/365)*100)}% · {dateStr}</span><span>Dec 31</span></div>
-        </div>
-        <div className="h-px bg-black/5 mt-4"/>
-        <div className="px-5 py-3 flex items-center justify-between text-[10px] text-muted bg-[#FFFEF8]"><span className="flex items-center gap-1.5">🌾 Loam · 💧 Low · 📍 Faridpur · 🧪 Synthetic</span><span className="font-mono font-bold bg-white border px-2 py-1 rounded-full shadow-sm">Live 00:{String(now.getSeconds()).padStart(2,'0')} · W{week}</span></div>
       </motion.div>
 
       <div className="mt-4 flex flex-wrap gap-2 justify-start items-center">
