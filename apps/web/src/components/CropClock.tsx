@@ -77,15 +77,15 @@ export const CropClock: React.FC = ()=>{
             );
           })}
 
-          {/* Crop arcs with draw animation */}
+          {/* Crop arcs — distinct radii, no red/green overlap */}
           {CROPS.map((c, idx)=>{
-            const baseRadius=118 - idx*12; // bigger gap to avoid center overlap
-            const radius = baseRadius < 82 ? 82 + (idx%2)*5 : baseRadius; // min 82, never overlap 52 center + stroke
+            const radii = [124,108,92,78,64]; // distinct, 16/14 gap, min 64 >52 center+stroke
+            const radius = radii[idx];
             const isActive = activeId===c.id;
             const span = c.startDay>c.endDay ? (365 - c.startDay + c.endDay) : (c.endDay - c.startDay);
             const startAng = (c.startDay/365)*360 -90;
             const bgEndAng = startAng + (span/365)*360;
-            const progress = 0.68 + (idx*0.05)%0.22;
+            const progress = 0.70 + (idx*0.04)%0.20;
             const activeEndAng = startAng + (span/365)*360 * progress;
             const bgE = polar(bgEndAng, radius);
             return (
@@ -124,21 +124,28 @@ export const CropClock: React.FC = ()=>{
       </div>
 
       {/* TODAY card — no empty left space, filled, good shape, informationful for anyone */}
-      <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:0.7, delay:0.6, ease:[0.22,1,0.36,1]}} className="mt-8 w-full bg-white rounded-[20px] shadow-[0_16px_40px_rgba(14,59,38,0.14),0_0_0_1px_rgba(0,0,0,0.06)] border border-black/[0.06] overflow-hidden grid grid-cols-[68px_1fr]">
-        {/* Left fill — no empty space, illustration + progress */}
-        <div className="bg-gradient-to-b from-[#0E3B26] to-[#1E7A46] p-3 flex flex-col items-center justify-between text-white">
-          <div className="w-10 h-10 rounded-[12px] bg-white/15 border border-white/20 grid place-items-center text-[20px] backdrop-blur">🌼</div>
-          <div className="flex flex-col items-center gap-2 mt-4">
-            <div className="w-12 h-12 rounded-full border-[3px] border-white/20 grid place-items-center relative">
-              <motion.div className="absolute inset-0 rounded-full border-[3px] border-harvest" initial={{rotate:-90}} animate={{rotate:-90 + (doy/365)*360}} transition={{duration:1.2}} style={{borderTopColor:'transparent', borderRightColor:'transparent'}}/>
+      <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:0.7, delay:0.6, ease:[0.22,1,0.36,1]}} className="mt-8 w-full bg-white rounded-[20px] shadow-[0_16px_40px_rgba(14,59,38,0.14),0_0_0_1px_rgba(0,0,0,0.06)] border border-black/[0.06] overflow-hidden grid grid-cols-[78px_1fr]">
+        {/* Left fill — fully filled, no empty space */}
+        <div className="bg-gradient-to-b from-[#0E3B26] via-[#134e2f] to-[#1E7A46] p-2.5 flex flex-col items-center text-white gap-2">
+          <motion.div whileHover={{scale:1.08, rotate:6}} className="w-11 h-11 rounded-[12px] bg-white/15 border border-white/20 grid place-items-center text-[22px] backdrop-blur shadow-inner">🌼</motion.div>
+          <div className="flex flex-col items-center gap-1">
+            <div className="w-[48px] h-[48px] rounded-full border-[3px] border-white/20 grid place-items-center relative bg-white/5">
+              <motion.div className="absolute inset-0 rounded-full border-[3px] border-harvest" initial={{rotate:-90}} animate={{rotate:-90 + (doy/365)*360}} transition={{duration:1.4}} style={{borderTopColor:'transparent', borderRightColor:'transparent', borderBottomColor:'#F2A900'}}/>
               <span className="text-[11px] font-bold">{Math.round((doy/365)*100)}%</span>
             </div>
-            <p className="text-[9px] uppercase tracking-wide opacity-70 font-bold">Season</p>
-            <p className="text-[10px] font-mono">W{week}</p>
+            <p className="text-[8px] uppercase tracking-wide opacity-70 font-bold">Season done</p>
+            <p className="text-[9px] font-mono font-bold bg-white/15 rounded-full px-2 py-0.5">W{week}</p>
           </div>
-          <div className="mt-auto text-center">
-            <p className="text-[9px] uppercase opacity-60">Live</p>
-            <p className="text-[10px] font-mono font-bold bg-white/15 rounded-full px-2 py-1 mt-1">{shortTime}</p>
+          <div className="w-full grid gap-1.5">
+            <div className="bg-white/10 border border-white/15 rounded-[8px] p-1.5 text-center"><p className="text-[7px] uppercase opacity-60">Soil</p><p className="text-[10px] font-bold">Loam</p></div>
+            <div className="bg-white/10 border border-white/15 rounded-[8px] p-1.5 text-center"><p className="text-[7px] uppercase opacity-60">Water</p><p className="text-[10px] font-bold">Low 18%</p></div>
+            <div className="bg-amber-300/20 border border-amber-200/30 rounded-[8px] p-1.5 text-center"><p className="text-[7px] uppercase text-amber-100">Profit</p><p className="text-[10px] font-bold text-amber-100">Tk 48.6k</p></div>
+          </div>
+          <div className="mt-auto w-full bg-black/20 rounded-[10px] p-2 border border-white/10 text-center backdrop-blur">
+            <p className="text-[7px] uppercase opacity-60">Live clock</p>
+            <p className="text-[10px] font-mono font-bold mt-0.5">{shortTime}</p>
+            <p className="text-[8px] opacity-70 mt-0.5">{bnDate}</p>
+            <div className="mt-1 h-px bg-white/15"/><p className="text-[7px] opacity-60 mt-1">Faridpur · Synth</p>
           </div>
         </div>
 
