@@ -82,33 +82,43 @@ export const Storage: React.FC = () => {
           {filtered.length === 0 && <Card className="p-6 text-sm text-muted">No storage matches filter. Reset.</Card>}
         </div>
 
-        {/* Map */}
-        <Card className="lg:col-span-2 p-0 overflow-hidden flex flex-col">
-          <div className="p-4 border-b border-border flex justify-between items-center">
-            <p className="font-display font-semibold">Munshiganj–Bogura corridor (mock map)</p>
-            <div className="flex gap-2 text-xs"><span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-primary inline-block" />Cold storage</span><span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-harvest inline-block" />Your lot</span></div>
+        {/* Map — original Bangladesh map PNG */}
+        <Card className="lg:col-span-2 p-0 overflow-hidden flex flex-col border-black/5 shadow-[0_8px_24px_rgba(14,59,38,0.06)]">
+          <div className="p-4 border-b border-black/5 flex justify-between items-center bg-white/80 backdrop-blur">
+            <p className="font-display font-bold text-[15px]">Bangladesh — Cold storage network (original map)</p>
+            <div className="flex gap-2 text-[11px]"><span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#0E3B26] border-2 border-white shadow"/>Cold storage</span><span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#F2A900] border-2 border-white shadow"/>Lot-042</span></div>
           </div>
-          <div className="relative bg-[#E6F0E9] h-[380px]">
-            <svg viewBox="0 0 400 300" className="w-full h-full absolute inset-0">
-              <path d="M20 40 Q200 20 380 40 T380 260 Q200 280 20 260 Z" fill="none" stroke="#DDD9C8" strokeDasharray="6 6" />
+          <div className="relative bg-[#FFFEF6] h-[480px] overflow-hidden">
+            <img src="/bd-map-clean.png" alt="Bangladesh map original cleaned" className="absolute inset-0 w-full h-full object-contain p-4 opacity-[0.92]"/>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#FFFEF6]/30 via-transparent to-transparent pointer-events-none"/>
+            <svg viewBox="0 0 400 560" className="absolute inset-0 w-full h-full">
               {STORAGE_LIST.map((s) => {
-                const x = ((s.lng - 88.5) / 5) * 360 + 20;
-                const y = ((26 - s.lat) / 6) * 240 + 30;
-                const isSel = s.id === selected?.id;
+                const minLng=87.8,maxLng=92.6,minLat=20.8,maxLat=26.6;
+                const x = ((s.lng-minLng)/(maxLng-minLng))*(400-40)+20;
+                const y = ((maxLat-s.lat)/(maxLat-minLat))*(560-60)+30;
+                const isSel = s.id===selected?.id;
                 return (
-                  <g key={s.id} onClick={() => setSelectedId(s.id)} className="cursor-pointer">
-                    {isSel && <circle cx={x} cy={y} r={18} fill="#1E7A46" opacity={0.18} />}
-                    <circle cx={x} cy={y} r={isSel ? 9 : 7} fill={isSel ? '#0E3B26' : '#1E7A46'} stroke="white" strokeWidth={2} />
-                    <text x={x + 12} y={y + 3} fontSize={11} fontWeight={600}>{s.district}</text>
+                  <g key={s.id} onClick={()=>setSelectedId(s.id)} className="cursor-pointer">
+                    {isSel && <circle cx={x} cy={y} r={22} fill="#1E7A46" opacity={0.16} className="animate-pulse"/>}
+                    <circle cx={x} cy={y} r={isSel?10:7.5} fill={isSel?'#0E3B26':'#1E7A46'} stroke="white" strokeWidth={2.5} style={{filter:'drop-shadow(0 2px 6px rgba(0,0,0,0.20))'}}/>
+                    <text x={x+14} y={y+4} fontSize={11} fontWeight={700} fill="#0E3B26" style={{paintOrder:'stroke', stroke:'white', strokeWidth:3}}>{s.district}</text>
                   </g>
                 );
               })}
-              {/* farmer lot */}
-              <g><circle cx={120} cy={210} r={10} fill="#F2A900" stroke="white" strokeWidth={2} /><text x={134} y={213} fontSize={11} fontWeight={700}>Faridpur Lot-042 (400kg)</text></g>
+              {/* Faridpur Lot */}
+              <g>
+                {(() => {
+                  const minLng=87.8,maxLng=92.6,minLat=20.8,maxLat=26.6;
+                  const sLng=89.83,sLat=23.6;
+                  const x = ((sLng-minLng)/(maxLng-minLng))*(400-40)+20;
+                  const y = ((maxLat-sLat)/(maxLat-minLat))*(560-60)+30;
+                  return <><circle cx={x} cy={y} r={11} fill="#F2A900" stroke="white" strokeWidth={2.5} style={{filter:'drop-shadow(0 2px 6px rgba(0,0,0,0.20))'}}/><text x={x+16} y={y+4} fontSize={11} fontWeight={800} fill="#0E3B26" style={{paintOrder:'stroke', stroke:'white', strokeWidth:3}}>Faridpur Lot-042 (400kg)</text></>
+                })()}
+              </g>
             </svg>
-            <div className="absolute bottom-3 left-3 card px-3 py-2 text-xs">
-              <p className="font-mono">Trucks: TRK-042 pooled → Dhaka 5.5h</p>
-              <p className="text-muted">Optimization: cluster 3 lots same route saves Tk 3.5/kg</p>
+            <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur rounded-[10px] px-3 py-2 text-[11px] border border-black/5 shadow-sm">
+              <p className="font-mono font-bold">Trucks: TRK-042 pooled → Dhaka 5.5h · 40% cost saved</p>
+              <p className="text-muted">Optimization: cluster 3 lots same route saves Tk 3.5/kg · Live capacity overlay on original map</p>
             </div>
           </div>
 

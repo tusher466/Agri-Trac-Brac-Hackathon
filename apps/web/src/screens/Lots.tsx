@@ -101,41 +101,65 @@ export const Lots: React.FC = () => {
           </div>
         </Card>
 
-        {/* Price Trail */}
-        <Card className="p-5">
-          <p className="text-xs font-bold tracking-widest uppercase text-muted">PRICE TRAIL — WHO GETS WHAT?</p>
-          <p className="text-xs text-muted mt-1">Transparent. Farmer {'>'} Co-op {'>'} Transport (pooled) {'>'} Storage {'>'} Aratdar {'>'} Retail</p>
-          <div className="relative mt-6 pl-6 border-l-2 border-border">
-            {PRICE_TRAIL.map((stage, idx) => {
-              const isLast = idx === PRICE_TRAIL.length - 1;
-              return (
-                <div key={stage.stage} className="relative pb-8">
-                  <span className={`absolute -left-[27px] w-4 h-4 rounded-full border-2 bg-surface ${isLast ? 'border-harvest' : 'border-primary'}`} />
-                  <div className="flex justify-between gap-3">
-                    <div>
-                      <p className="text-sm font-bold">{stage.stage}</p>
-                      <p className="text-xs text-muted">{stage.actor} · {stage.location}</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-mono font-bold text-sm">Tk {stage.pricePerKg}</p>
-                      <p className="text-[11px] text-muted">+Tk {stage.margin} margin</p>
-                    </div>
-                  </div>
-                  {!isLast && (
-                    <div className="mt-2 flex items-center gap-2 text-[11px]">
-                      <span className="w-6 h-[2px] bg-border inline-block" />
-                      <span className="text-muted">truck pooled, cost split {lot.length} ways</span>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+        {/* Price Trail — attractive ladder with animation */}
+        <Card className="p-5 overflow-hidden border-black/5 shadow-[0_8px_24px_rgba(14,59,38,0.06)]">
+          <div className="flex items-center justify-between">
+            <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-muted">PRICE TRAIL — WHO GETS WHAT?</p>
+            <span className="text-[10px] px-2 py-1 rounded-full bg-growth/10 border border-growth/20 text-growth font-bold">Transparent • Audited</span>
           </div>
-          <div className="bg-harvest/10 border border-harvest/20 rounded-xl p-3 text-xs leading-relaxed">
-            <p className="font-semibold">Farmer keeps 48% of final (vs 32% naive)</p>
-            <p className="text-muted mt-1">Without pooling, transport alone was Tk 6/kg single. Pooled TRK-042: Tk 3.5/kg. Without coordination farmer got Tk 18/kg, now Tk 28/kg floor because divert + storage holds price.</p>
+          <p className="text-[11px] text-muted mt-1.5">Farmer → Co-op → Transport (pooled) → Storage → Aratdar → Retail · Margin reconciliation</p>
+
+          <div className="relative mt-7">
+            {/* Gradient ladder line */}
+            <div className="absolute left-[18px] top-2 bottom-8 w-[3px] rounded-full bg-gradient-to-b from-[#1E7A46] via-[#F2A900] to-[#D9593B] opacity-60"/>
+            <motion.div className="absolute left-[18px] top-2 w-[3px] bg-gradient-to-b from-primary to-harvest rounded-full origin-top" initial={{height:0}} whileInView={{height:"85%"}} viewport={{once:true}} transition={{duration:1.8, ease:[0.22,1,0.36,1]}}/>
+
+            <div className="pl-12 space-y-5">
+              {PRICE_TRAIL.map((stage, idx) => {
+                const icons = ["🌾","🤝","🚚","❄️","🏪","🛒"];
+                const isLast = idx === PRICE_TRAIL.length -1;
+                return (
+                  <motion.div key={stage.stage} initial={{opacity:0,x:12}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{delay:idx*0.12, duration:0.5, ease:[0.22,1,0.36,1]}} className="relative group">
+                    {/* Dot with pulse */}
+                    <span className={`absolute -left-[41px] top-1.5 w-[22px] h-[22px] rounded-full bg-white border-[3px] shadow-[0_2px_8px_rgba(0,0,0,0.10)] grid place-items-center ${isLast?'border-harvest':'border-primary'} group-hover:scale-110 transition-transform`}>
+                      <span className={`w-2 h-2 rounded-full ${isLast?'bg-harvest':'bg-primary'} ${idx===2?'animate-ping absolute':''}`}/>
+                      {idx===2 && <span className="w-2 h-2 rounded-full bg-primary relative"/>}
+                    </span>
+                    {/* Animated truck between */}
+                    {idx===2 && <motion.span initial={{x:-12, opacity:0}} whileInView={{x:0, opacity:1}} transition={{delay:0.8}} className="absolute -left-2 -top-6 text-[12px]">🚚 pooled</motion.span>}
+
+                    <div className={`rounded-[12px] border p-3 transition-all duration-300 ${isLast?'bg-gradient-to-br from-amber-50 to-orange-50 border-amber-200 shadow-sm':'bg-white border-black/5 shadow-[0_2px_10px_rgba(0,0,0,0.04)] group-hover:shadow-[0_8px_20px_rgba(0,0,0,0.06)] group-hover:border-black/10'}`}>
+                      <div className="flex justify-between gap-3 items-start">
+                        <div className="flex gap-2.5">
+                          <span className="w-8 h-8 rounded-[10px] bg-[#F6F4EC] border border-black/5 grid place-items-center text-[16px]">{icons[idx]||'•'}</span>
+                          <div>
+                            <p className="text-[13px] font-bold leading-tight flex items-center gap-1.5">{stage.stage} <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-black/5">{idx+1}/6</span></p>
+                            <p className="text-[11px] text-muted mt-0.5">{stage.actor} · {stage.location}</p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-mono font-bold text-[13px]">Tk {stage.pricePerKg}</p>
+                          <p className={`text-[10px] px-1.5 py-0.5 rounded-full mt-1 font-semibold ${stage.margin>8?'bg-glut/10 text-glut border border-glut/20':'bg-growth/10 text-growth border border-growth/20'}`}>+{stage.margin} margin</p>
+                        </div>
+                      </div>
+                      {!isLast && (
+                        <div className="mt-2.5 flex items-center gap-2 text-[10px] text-muted">
+                          <motion.span className="h-px bg-gradient-to-r from-black/10 to-transparent flex-1" initial={{scaleX:0}} whileInView={{scaleX:1}} transition={{delay:idx*0.12+0.3}} style={{originX:0}}/>
+                          <span className="px-2 py-0.5 rounded-full bg-[#F6F4EC] border text-[10px]">pooled cost split {lot.length} ways</span>
+                        </div>
+                      )}
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
-           <button onClick={()=>alert(`Invoice LOT-042 generated — ${totalKg}kg, Tk ${PRICE_TRAIL[PRICE_TRAIL.length-1].pricePerKg}/kg final. Mock, synthetic.`)} className="btn-primary w-full mt-4">Generate invoice (mock) →</button>
+
+          <div className="mt-7 bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-200/60 rounded-[12px] p-3.5 text-[11px] leading-relaxed shadow-sm">
+            <p className="font-bold flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-growth animate-pulse"/>Farmer keeps 48% of final (vs 32% naive) — transparent</p>
+            <p className="text-muted mt-1.5">Without pooling transport Tk 6/kg single. Pooled TRK-042: Tk 3.5/kg. Without coordination farm Tk 18/kg, now Tk 28/kg floor because divert + storage holds price. Margin reconciles: sum = retail - farm = Tk 30.</p>
+          </div>
+          <button onClick={()=>alert(`Invoice LOT-042 generated — ${totalKg}kg, Tk ${PRICE_TRAIL[PRICE_TRAIL.length-1].pricePerKg}/kg final. Mock, synthetic.`)} className="btn-primary w-full mt-4 rounded-full py-3 font-bold shadow-[0_6px_16px_rgba(30,122,70,0.22)]">Generate invoice (mock) →</button>
         </Card>
       </div>
     </div>

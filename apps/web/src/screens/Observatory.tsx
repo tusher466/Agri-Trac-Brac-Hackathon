@@ -85,21 +85,17 @@ export const Observatory: React.FC = ()=>{
           </div>
 
           <div className="relative bg-[#FFFEF6] h-[640px] overflow-hidden rounded-b-[16px]">
-            {/* Beautiful Bangladesh PNG map — user provided pngwing.com (4).png */}
-            <img src="/bd-map.png" alt="Bangladesh Division Map" className="absolute inset-0 w-full h-full object-contain p-6 opacity-[0.92]"/>
+            {/* Beautiful Bangladesh PNG map — cleaned duplicate city names, original divisions single label */}
+            <img src="/bd-map-clean.png" alt="Bangladesh Division Map single label" className="absolute inset-0 w-full h-full object-contain p-4 opacity-[0.95]"/>
             {/* Soft overlay to make dots visible */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#FFFEF6]/20 via-transparent to-transparent pointer-events-none"/>
             {/* Subtle grid for professional look */}
             <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(to_right,#0E3B26_1px,transparent_1px),linear-gradient(to_bottom,#0E3B26_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none"/>
 
             <svg viewBox="0 0 400 560" className="absolute inset-0 w-full h-full">
-              {/* Division labels overlay for reference */}
-              {DIVISIONS.map(d=>{
-                const {x,y}=project(d.lng,d.lat);
-                return <text key={d.name} x={x} y={y} textAnchor="middle" fontSize={8} fontWeight={700} fill="#0E3B26" opacity={0.18} className="pointer-events-none select-none">{d.name.toUpperCase()}</text>
-              })}
+              {/* No duplicate division names — cleaned PNG has single white label per division */}
 
-              {/* Upazila dots — beautiful with pulse, now on top of real BD map PNG */}
+              {/* Upazila dots — beautiful with pulse, on top of cleaned BD map */}
               <AnimatePresence>
                 {filtered.map(u=>{
                   const {x,y}=project(u.lng,u.lat);
