@@ -120,13 +120,10 @@ export const Lots: React.FC = () => {
                 const isLast = idx === PRICE_TRAIL.length -1;
                 return (
                   <motion.div key={stage.stage} initial={{opacity:0,x:12}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{delay:idx*0.12, duration:0.5, ease:[0.22,1,0.36,1]}} className="relative group">
-                    {/* Dot with pulse */}
+                    {/* Dot with pulse — cleaned, no pooled truck icon */}
                     <span className={`absolute -left-[41px] top-1.5 w-[22px] h-[22px] rounded-full bg-white border-[3px] shadow-[0_2px_8px_rgba(0,0,0,0.10)] grid place-items-center ${isLast?'border-harvest':'border-primary'} group-hover:scale-110 transition-transform`}>
-                      <span className={`w-2 h-2 rounded-full ${isLast?'bg-harvest':'bg-primary'} ${idx===2?'animate-ping absolute':''}`}/>
-                      {idx===2 && <span className="w-2 h-2 rounded-full bg-primary relative"/>}
+                      <span className={`w-2 h-2 rounded-full ${isLast?'bg-harvest':'bg-primary'}`}/>
                     </span>
-                    {/* Animated truck between */}
-                    {idx===2 && <motion.span initial={{x:-12, opacity:0}} whileInView={{x:0, opacity:1}} transition={{delay:0.8}} className="absolute -left-2 -top-6 text-[12px]">🚚 pooled</motion.span>}
 
                     <div className={`rounded-[12px] border p-3 transition-all duration-300 ${isLast?'bg-gradient-to-br from-amber-50 to-orange-50 border-amber-200 shadow-sm':'bg-white border-black/5 shadow-[0_2px_10px_rgba(0,0,0,0.04)] group-hover:shadow-[0_8px_20px_rgba(0,0,0,0.06)] group-hover:border-black/10'}`}>
                       <div className="flex justify-between gap-3 items-start">

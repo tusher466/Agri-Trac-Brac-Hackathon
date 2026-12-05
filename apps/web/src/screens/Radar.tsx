@@ -125,7 +125,7 @@ export const Radar: React.FC = () => {
               <p className="text-xs tracking-widest uppercase opacity-70">RESULTING BAND AT W+2</p>
               <p className="font-display font-bold text-xl mt-2">Tk {adjusted[4]?.p10.toFixed(0)} — Tk {adjusted[4]?.p90.toFixed(0)} <span className="text-sm font-normal opacity-80">(median Tk {adjusted[4]?.p50.toFixed(0)})</span></p>
               <p className="text-xs mt-2 opacity-80 leading-relaxed">Original was Tk {PRICE_FAN_ONION[4].p10}-{PRICE_FAN_ONION[4].p90} median Tk {PRICE_FAN_ONION[4].p50}. By holding {divertPct}% you shift +{((divertPct * 0.7 + holdDays * 0.2)).toFixed(1)}% (synthetic formula clearly shown).</p>
-              <button className="btn-primary w-full mt-4 bg-white text-ink hover:bg-surface2">Lock this storage slot →</button>
+              <button onClick={()=>{ alert(`🔒 Storage slot locked (mock) — ${divertPct}% diverted, ${holdDays} days hold, resulting band Tk ${adjusted[4]?.p10.toFixed(0)}–${adjusted[4]?.p90.toFixed(0)} median Tk ${adjusted[4]?.p50.toFixed(0)}. Booking moves to Storage Map. Synthetic, no real payment.`); window.scrollTo({top:0, behavior:'smooth'}); const ev = new CustomEvent('fosol-navigate', {detail:'storage'}); window.dispatchEvent(ev); }} className="btn-primary w-full mt-4 bg-white text-ink hover:bg-surface2 rounded-full py-3 font-bold shadow-[0_4px_12px_rgba(255,255,255,0.15)] hover:shadow-[0_6px_16px_rgba(255,255,255,0.20)] transition-all">Lock this storage slot →</button>
             </div>
           </Card>
 

@@ -7,15 +7,19 @@ export const Storage: React.FC = () => {
   const [cropFilter, setCropFilter] = useState<string>('all');
   const [selectedId, setSelectedId] = useState(STORAGE_LIST[0].id);
   const [days, setDays] = useState(18);
+  const [minFree, setMinFree] = useState(0);
+  const [showAllSlider, setShowAllSlider] = useState(true);
 
   const filtered = useMemo(
     () =>
       STORAGE_LIST.filter((s) => {
         if (districtFilter !== 'all' && s.district.toLowerCase() !== districtFilter) return false;
         if (cropFilter !== 'all' && !s.crops.includes(cropFilter as any)) return false;
+        const free = s.capacityT - s.usedT;
+        if (free < minFree) return false;
         return true;
       }),
-    [districtFilter, cropFilter]
+    [districtFilter, cropFilter, minFree]
   );
 
   const selected = filtered.find((f) => f.id === selectedId) || filtered[0];
@@ -31,20 +35,30 @@ export const Storage: React.FC = () => {
       </div>
 
       <div className="flex flex-wrap gap-3 mt-6 items-center">
-        <div className="flex items-center gap-2 bg-surface2 rounded-full border border-border px-2 py-1">
-          <span className="text-xs font-bold text-muted pl-2">DISTRICT</span>
-          {['all', 'munshiganj', 'bogura', 'faridpur', 'rajbari'].map((d) => (
-            <button key={d} onClick={() => setDistrictFilter(d)} className={`px-3 py-1.5 rounded-full text-xs font-medium capitalize ${districtFilter === d ? 'bg-ink text-white' : 'text-muted hover:text-ink'}`}>
+        <div className="flex items-center gap-2 bg-white rounded-full border border-black/5 shadow-sm px-2 py-1">
+          <span className="text-[11px] font-bold text-muted pl-2">DISTRICT</span>
+          {['all', 'munshiganj', 'bogura', 'faridpur', 'rajbari', 'rangpur', 'chattogram'].map((d) => (
+            <button key={d} onClick={() => setDistrictFilter(d)} className={`px-3 py-1.5 rounded-full text-xs font-medium capitalize transition-all ${districtFilter === d ? 'bg-[#0E3B26] text-white shadow' : 'text-muted hover:text-ink hover:bg-black/5'}`}>
               {d}
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-2 bg-surface2 rounded-full border border-border px-2 py-1">
-          <span className="text-xs font-bold text-muted pl-2">CROP</span>
-          {['all', 'onion', 'potato', 'tomato'].map((c) => (
-            <button key={c} onClick={() => setCropFilter(c)} className={`px-3 py-1.5 rounded-full text-xs font-medium ${cropFilter === c ? 'bg-ink text-white' : 'text-muted hover:text-ink'}`}>{c}</button>
+        <div className="flex items-center gap-2 bg-white rounded-full border border-black/5 shadow-sm px-2 py-1">
+          <span className="text-[11px] font-bold text-muted pl-2">CROP</span>
+          {['all', 'onion', 'potato', 'tomato', 'mustard'].map((c) => (
+            <button key={c} onClick={() => setCropFilter(c)} className={`px-3 py-1.5 rounded-full text-xs font-medium capitalize transition-all ${cropFilter === c ? 'bg-[#0E3B26] text-white shadow' : 'text-muted hover:text-ink hover:bg-black/5'}`}>{c}</button>
           ))}
         </div>
+        {/* Slider appears when select all */}
+        {(districtFilter==='all' || cropFilter==='all') && (
+          <div className="flex items-center gap-3 bg-gradient-to-r from-[#ECFDF5] to-[#FFFBEB] rounded-full border border-black/5 shadow-sm px-4 py-2">
+            <span className="text-[11px] font-bold text-muted">MIN FREE</span>
+            <input type="range" min={0} max={2000} step={100} value={minFree} onChange={e=>setMinFree(Number(e.target.value))} className="w-28 accent-[#1E7A46]"/>
+            <span className="text-[11px] font-mono font-bold">{minFree}t+</span>
+            <span className="text-[10px] text-muted">{filtered.length} facilities match</span>
+            <label className="flex items-center gap-1 text-[11px] ml-2"><input type="checkbox" checked={showAllSlider} onChange={e=>setShowAllSlider(e.target.checked)} /> Show slider</label>
+          </div>
+        )}
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6 mt-6">
