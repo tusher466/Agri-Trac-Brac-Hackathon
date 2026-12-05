@@ -96,8 +96,9 @@ export const Chrome: React.FC<{page:Page; setPage:(p:Page)=>void; children:React
 
       <main className="flex-1">{children}</main>
 
-      <footer className="mt-20 bg-[#0E3B26] text-[#EAF5EE] relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(600px_300px_at_20%_0%,rgba(79,209,139,0.12),transparent),radial-gradient(500px_300px_at_90%_20%,rgba(242,169,0,0.10),transparent)]"/>
+      <footer className="mt-20 bg-gradient-to-br from-[#06120D] via-[#0E3B26] to-[#143D23] text-[#EAF5EE] relative overflow-hidden border-t border-white/10">
+        <div className="absolute inset-0 bg-[radial-gradient(700px_350px_at_15%_0%,rgba(79,209,139,0.14),transparent),radial-gradient(600px_300px_at_85%_10%,rgba(242,169,0,0.12),transparent),radial-gradient(500px_400px_at_50%_100%,rgba(30,122,70,0.10),transparent)]"/>
+        <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] bg-[size:32px_32px]"/>
         <div className="relative section-pad py-12">
           <div className="grid md:grid-cols-4 gap-10">
             <div className="md:col-span-1">

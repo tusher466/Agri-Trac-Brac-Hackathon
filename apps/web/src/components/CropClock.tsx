@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Sprout, Droplets, Coins, CalendarDays, Clock, Leaf, Sun, TrendingUp, MapPin } from 'lucide-react';
 
 type CropDef = { id:string; nameBn:string; nameEn:string; color:string; icon?:string; startDay:number; endDay:number };
 
@@ -125,27 +126,28 @@ export const CropClock: React.FC = ()=>{
 
       {/* TODAY card — no empty left space, filled, good shape, informationful for anyone */}
       <motion.div initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:0.7, delay:0.6, ease:[0.22,1,0.36,1]}} className="mt-8 w-full bg-white rounded-[20px] shadow-[0_16px_40px_rgba(14,59,38,0.14),0_0_0_1px_rgba(0,0,0,0.06)] border border-black/[0.06] overflow-hidden grid grid-cols-[78px_1fr]">
-        {/* Left fill — fully filled, no empty space */}
-        <div className="bg-gradient-to-b from-[#0E3B26] via-[#134e2f] to-[#1E7A46] p-2.5 flex flex-col items-center text-white gap-2">
-          <motion.div whileHover={{scale:1.08, rotate:6}} className="w-11 h-11 rounded-[12px] bg-white/15 border border-white/20 grid place-items-center text-[22px] backdrop-blur shadow-inner">🌼</motion.div>
-          <div className="flex flex-col items-center gap-1">
-            <div className="w-[48px] h-[48px] rounded-full border-[3px] border-white/20 grid place-items-center relative bg-white/5">
-              <motion.div className="absolute inset-0 rounded-full border-[3px] border-harvest" initial={{rotate:-90}} animate={{rotate:-90 + (doy/365)*360}} transition={{duration:1.4}} style={{borderTopColor:'transparent', borderRightColor:'transparent', borderBottomColor:'#F2A900'}}/>
-              <span className="text-[11px] font-bold">{Math.round((doy/365)*100)}%</span>
+        {/* Left fill — no empty space, good looking with real icons */}
+        <div className="bg-gradient-to-b from-[#08140E] via-[#0E3B26] to-[#16492A] p-2.5 flex flex-col items-center text-white gap-2.5">
+          <motion.div whileHover={{scale:1.08, rotate:8}} className="w-11 h-11 rounded-[12px] bg-white/15 border border-white/20 grid place-items-center backdrop-blur shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]"><Sprout className="w-5 h-5 text-white" /></motion.div>
+          <div className="flex flex-col items-center gap-1.5">
+            <div className="w-[50px] h-[50px] rounded-full border-[3px] border-white/20 grid place-items-center relative bg-white/5 shadow-inner">
+              <motion.div className="absolute inset-0 rounded-full border-[3px] border-amber-300" initial={{rotate:-90}} animate={{rotate:-90 + (doy/365)*360}} transition={{duration:1.5, ease:[0.22,1,0.36,1]}} style={{borderTopColor:'transparent', borderRightColor:'transparent', borderBottomColor:'#F2A900'}}/>
+              <span className="text-[12px] font-bold">{Math.round((doy/365)*100)}%</span>
             </div>
-            <p className="text-[8px] uppercase tracking-wide opacity-70 font-bold">Season done</p>
-            <p className="text-[9px] font-mono font-bold bg-white/15 rounded-full px-2 py-0.5">W{week}</p>
+            <p className="text-[8px] uppercase tracking-[0.12em] opacity-60 font-bold">Season</p>
+            <p className="text-[9px] font-mono font-bold bg-white/15 rounded-full px-2.5 py-0.5 border border-white/10">W{week} · D{doy}</p>
           </div>
           <div className="w-full grid gap-1.5">
-            <div className="bg-white/10 border border-white/15 rounded-[8px] p-1.5 text-center"><p className="text-[7px] uppercase opacity-60">Soil</p><p className="text-[10px] font-bold">Loam</p></div>
-            <div className="bg-white/10 border border-white/15 rounded-[8px] p-1.5 text-center"><p className="text-[7px] uppercase opacity-60">Water</p><p className="text-[10px] font-bold">Low 18%</p></div>
-            <div className="bg-amber-300/20 border border-amber-200/30 rounded-[8px] p-1.5 text-center"><p className="text-[7px] uppercase text-amber-100">Profit</p><p className="text-[10px] font-bold text-amber-100">Tk 48.6k</p></div>
+            <div className="bg-white/[0.08] border border-white/15 rounded-[10px] p-2 flex items-center gap-1.5"><Leaf className="w-3.5 h-3.5 text-white/80"/><div><p className="text-[7px] uppercase opacity-60 leading-none">Soil</p><p className="text-[10px] font-bold leading-tight">Loam</p></div></div>
+            <div className="bg-white/[0.08] border border-white/15 rounded-[10px] p-2 flex items-center gap-1.5"><Droplets className="w-3.5 h-3.5 text-sky-200"/><div><p className="text-[7px] uppercase opacity-60 leading-none">Water</p><p className="text-[10px] font-bold leading-tight">Low 18%</p></div></div>
+            <div className="bg-amber-300/15 border border-amber-200/30 rounded-[10px] p-2 flex items-center gap-1.5"><Coins className="w-3.5 h-3.5 text-amber-100"/><div><p className="text-[7px] uppercase text-amber-100 leading-none">Profit</p><p className="text-[10px] font-bold text-amber-100 leading-tight">Tk 48.6k</p></div></div>
+            <div className="bg-white/[0.06] border border-white/10 rounded-[10px] p-2 flex items-center gap-1.5"><MapPin className="w-3 h-3 text-white/70"/><div><p className="text-[7px] uppercase opacity-60 leading-none">Location</p><p className="text-[9px] font-bold leading-tight">Faridpur</p></div></div>
           </div>
-          <div className="mt-auto w-full bg-black/20 rounded-[10px] p-2 border border-white/10 text-center backdrop-blur">
-            <p className="text-[7px] uppercase opacity-60">Live clock</p>
-            <p className="text-[10px] font-mono font-bold mt-0.5">{shortTime}</p>
-            <p className="text-[8px] opacity-70 mt-0.5">{bnDate}</p>
-            <div className="mt-1 h-px bg-white/15"/><p className="text-[7px] opacity-60 mt-1">Faridpur · Synth</p>
+          <div className="mt-auto w-full bg-black/25 rounded-[12px] p-2.5 border border-white/10 text-center backdrop-blur">
+            <p className="text-[7px] uppercase opacity-50 tracking-wide flex items-center justify-center gap-1"><Clock className="w-3 h-3"/>Live clock</p>
+            <p className="text-[11px] font-mono font-bold mt-1">{shortTime}</p>
+            <p className="text-[8px] opacity-70 mt-0.5 flex items-center justify-center gap-1"><CalendarDays className="w-3 h-3"/>{bnDate}</p>
+            <div className="mt-2 h-px bg-white/10"/><div className="flex items-center justify-between mt-2 text-[7px] opacity-60"><span className="flex items-center gap-1"><TrendingUp className="w-3 h-3"/>Synth</span><span>W{week}</span></div>
           </div>
         </div>
 
@@ -159,9 +161,9 @@ export const CropClock: React.FC = ()=>{
           <p className="text-[10px] text-muted mt-1 leading-snug">Onion sowing ends — mustard window opens now. Best action for Faridpur. Anyone can understand: green = safe, red = risk, % = season done.</p>
 
           <div className="mt-3 grid grid-cols-3 gap-1.5">
-            <div className="bg-[#F6F4EC] rounded-[10px] border border-black/5 p-2"><p className="text-[8px] uppercase font-bold text-muted">📅 Week</p><p className="text-[11px] font-bold mt-1">W{week} · {Math.round((doy/365)*100)}%</p><p className="text-[8px] text-muted">Day {doy}/365</p></div>
-            <div className="bg-[#F6F4EC] rounded-[10px] border border-black/5 p-2"><p className="text-[8px] uppercase font-bold text-muted">🌱 Soil</p><p className="text-[11px] font-bold mt-1">Loam · Low</p><p className="text-[8px] text-muted">দোআঁশ</p></div>
-            <div className="bg-amber-50 rounded-[10px] border border-amber-200 p-2"><p className="text-[8px] uppercase font-bold text-amber-700">✅ Profit</p><p className="text-[11px] font-bold mt-1 text-amber-900">Mustard 75d</p><p className="text-[8px] text-amber-700">Tk 48.6k</p></div>
+            <div className="bg-[#F6F4EC] rounded-[10px] border border-black/5 p-2 hover:shadow-sm transition-shadow"><p className="text-[8px] uppercase font-bold text-muted flex items-center gap-1"><CalendarDays className="w-3 h-3"/>Week</p><p className="text-[11px] font-bold mt-1">W{week} · {Math.round((doy/365)*100)}%</p><p className="text-[8px] text-muted">Day {doy}</p></div>
+            <div className="bg-[#F6F4EC] rounded-[10px] border border-black/5 p-2 hover:shadow-sm transition-shadow"><p className="text-[8px] uppercase font-bold text-muted flex items-center gap-1"><Leaf className="w-3 h-3"/>Soil</p><p className="text-[11px] font-bold mt-1">Loam · Low</p><p className="text-[8px] text-muted">দোআঁশ</p></div>
+            <div className="bg-amber-50 rounded-[10px] border border-amber-200 p-2 hover:shadow-sm transition-shadow"><p className="text-[8px] uppercase font-bold text-amber-700 flex items-center gap-1"><TrendingUp className="w-3 h-3"/>Profit</p><p className="text-[11px] font-bold mt-1 text-amber-900">Mustard 75d</p><p className="text-[8px] text-amber-700">Tk 48.6k</p></div>
           </div>
 
           <div className="mt-2.5 bg-[#F9FAFB] rounded-[10px] border border-black/5 p-2.5">
