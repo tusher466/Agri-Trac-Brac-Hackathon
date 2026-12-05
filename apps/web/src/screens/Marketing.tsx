@@ -9,9 +9,9 @@ const fadeUp = { initial:{opacity:0,y:18}, whileInView:{opacity:1,y:0}, transiti
 export const Marketing: React.FC<{ setPage:(p:any)=>void }> = ({ setPage })=>{
 
   return (
-    <div className="overflow-clip">
+    <div className="overflow-x-hidden">
       {/* HERO — premium */}
-      <section className="section-pad pt-10 md:pt-16 pb-8 grid lg:grid-cols-2 gap-10 items-start relative">
+      <section className="section-pad pt-10 md:pt-16 pb-20 md:pb-28 grid lg:grid-cols-2 gap-10 items-start relative overflow-visible">
         {/* mesh */}
         <div className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[1200px] h-[700px] bg-[radial-gradient(500px_300px_at_15%_20%,rgba(30,122,70,.16),transparent),radial-gradient(600px_360px_at_80%_10%,rgba(242,169,0,.14),transparent),radial-gradient(700px_400px_at_50%_80%,rgba(14,59,38,.06),transparent)] opacity-70 blur-[0.5px]"/>
 
@@ -50,8 +50,8 @@ export const Marketing: React.FC<{ setPage:(p:any)=>void }> = ({ setPage })=>{
           </div>
         </motion.div>
 
-        <motion.div initial={{opacity:0,scale:0.96,y:12}} animate={{opacity:1,scale:1,y:0}} transition={{duration:0.8, delay:0.15, ease:[0.22,1,0.36,1]}} className="relative lg:sticky lg:top-[112px]">
-          <CropClock />
+        <motion.div initial={{opacity:0,scale:0.96,y:12}} animate={{opacity:1,scale:1,y:0}} transition={{duration:0.8, delay:0.15, ease:[0.22,1,0.36,1]}} className="relative lg:sticky lg:top-[112px] overflow-visible pb-16 md:pb-0">
+          <div className="overflow-visible"><CropClock /></div>
         </motion.div>
       </section>
 

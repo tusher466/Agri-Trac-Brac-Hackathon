@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Chrome } from './components/chrome';
 import { Marketing } from './screens/Marketing';
 import { Observatory } from './screens/Observatory';
@@ -15,14 +16,18 @@ export default function App() {
   const [page, setPage] = useState<Page>('marketing');
   return (
     <Chrome page={page} setPage={setPage}>
-      {page === 'marketing' && <Marketing setPage={setPage} />}
-      {page === 'observatory' && <Observatory />}
-      {page === 'planner' && <Planner />}
-      {page === 'simlab' && <SimLab />}
-      {page === 'radar' && <Radar />}
-      {page === 'lots' && <Lots />}
-      {page === 'storage' && <Storage />}
-      {page === 'impact' && <Impact />}
+      <AnimatePresence mode="wait">
+        <motion.div key={page} initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:0.4, ease:[0.22,1,0.36,1]}}>
+          {page === 'marketing' && <Marketing setPage={setPage} />}
+          {page === 'observatory' && <Observatory />}
+          {page === 'planner' && <Planner />}
+          {page === 'simlab' && <SimLab />}
+          {page === 'radar' && <Radar />}
+          {page === 'lots' && <Lots />}
+          {page === 'storage' && <Storage />}
+          {page === 'impact' && <Impact />}
+        </motion.div>
+      </AnimatePresence>
     </Chrome>
   );
 }
