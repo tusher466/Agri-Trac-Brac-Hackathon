@@ -1,0 +1,11 @@
+export type Crop='onion'|'potato'|'rice_boro'|'mustard'|'tomato'|'lentil'|'brinjal'|'chilli';
+export type UpazilaStatus='glut'|'balanced'|'shortage';
+export interface UpazilaDatum{id:string;name:string;district:string;division:string;lat:number;lng:number;acreage:number;demand:number;supplyIndex:number;status:UpazilaStatus;predictedPriceChange:number;crop:Crop}
+export interface PricePoint{week:string;p10:number;p50:number;p90:number;actual?:number}
+export interface PlanAlternative{crop:Crop;profit:number;risk:string;reason:string}
+export interface FarmerPlan{farmer:string;location:string;landBigha:number;primary:{crop:Crop;profit:number;p10:number;p90:number;downside:string};alternatives:PlanAlternative[];why:string[];villageQuota:{total:number;remaining:number;crop:Crop}}
+export interface SimSeries{week:number;naivePrice:number;coordinatedPrice:number;naiveWaste:number;coordWaste:number}
+export interface LotCrate{id:string;crop:Crop;kg:number;grade:'A'|'B'|'C';farmer:string}
+export interface StorageFacility{id:string;name:string;district:string;lat:number;lng:number;capacityT:number;usedT:number;ratePerTonDay:number;crops:Crop[]}
+export interface TrailStage{stage:string;pricePerKg:number;margin:number;actor:string;location:string}
+export interface ImpactMetrics{takaGainedLakh:number;tonnesSaved:number;volatilityReduction:number;farmersServed:number;lossFrequencyBefore:number;lossFrequencyAfter:number}

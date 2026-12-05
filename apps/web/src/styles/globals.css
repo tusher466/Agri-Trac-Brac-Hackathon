@@ -1,0 +1,12 @@
+@import './tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer components{
+  .btn-primary{@apply bg-primary text-white hover:brightness-110 active:scale-[0.97] transition-all font-semibold rounded-md px-5 py-3 shadow-soft}
+  .btn-secondary{@apply bg-surface border border-border text-ink hover:bg-surface2 active:scale-[0.97] transition-all rounded-md px-5 py-3 font-semibold}
+  .chip{@apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border}
+  .card{@apply bg-surface border border-border rounded-lg shadow-soft}
+  .stat-card{@apply card p-5}
+  .section-pad{@apply px-6 md:px-10 lg:px-16 xl:px-24}
+}
