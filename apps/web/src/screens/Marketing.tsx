@@ -1,238 +1,244 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { CropClock } from '../components/CropClock';
 import { Chip, Card, SectionTitle, StatCard } from '../components/ui';
-import { Page } from '../App';
 import { IMPACT } from '../mocks';
 
-const ChaosCard: React.FC<{ title: string; metric: string; desc: string; chaos?: boolean }> = ({ title, metric, desc, chaos }) => (
-  <div className={`rounded-xl border p-5 ${chaos ? 'bg-glut/[0.06] border-glut/20' : 'bg-growth/[0.06] border-growth/20'}`}>
-    <p className="text-xs font-bold tracking-widest uppercase opacity-60">{chaos ? 'CHAOS' : 'COORDINATED'}</p>
-    <p className="font-display font-bold text-lg mt-2">{title}</p>
-    <p className={`font-display text-[34px] font-bold mt-2 leading-none ${chaos ? 'text-glut' : 'text-primary'}`}>{metric}</p>
-    <p className="text-sm text-muted mt-2 leading-relaxed">{desc}</p>
-  </div>
-);
+const fadeUp = { initial:{opacity:0,y:18}, whileInView:{opacity:1,y:0}, transition:{duration:0.6, ease:[0.22,1,0.36,1] as any}, viewport:{once:true, margin:"-80px"} };
 
-const PILLARS = [
-  { k: 'Observatory', t: 'দেখুন, বুঝুন', d: 'Live upazila glut map, crop-intelligence, 52-week harvest calendar. Synthetic data properly labelled.', icon: '🛰️' },
-  { k: 'Planner', t: 'সঠিক পরামর্শ', d: 'Voice-first Bangla advisory with profit bands, downside risk, village quota awareness.', icon: '🧭' },
-  { k: 'Simulation', t: 'ভবিষ্যৎ দেখুন', d: 'Agent-based simulation of naive vs coordinated planting. See waste collapse in real-time tick.', icon: '🔬' },
-  { k: 'Price Radar', t: 'দামের পূর্বাভাস', d: 'Fan chart with p10/p50/p90. What-if divert slider to storage or alternative buyer.', icon: '📡' },
-  { k: 'Lots & Match', t: 'লট ও ম্যাচ', d: 'Crate to pooled lot builder, truck pooling, transparent trail where farmer keeps 68% more margin.', icon: '📦' },
-  { k: 'Storage', t: 'হিমাগার ও বুকিং', d: 'Find nearest cold storage with live capacity, rate/day, crop support and one-tap booking.', icon: '❄️' },
-];
-
-export const Marketing: React.FC<{ setPage: (p: Page) => void }> = ({ setPage }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
-  const opacity1 = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
-  const y1 = useTransform(scrollYProgress, [0, 0.2], [0, -40]);
+export const Marketing: React.FC<{ setPage:(p:any)=>void }> = ({ setPage })=>{
 
   return (
-    <div ref={ref} className="overflow-clip">
-      {/* HERO */}
-      <section className="section-pad pt-10 md:pt-16 pb-16 grid lg:grid-cols-2 gap-10 items-center">
-        <motion.div style={{ opacity: opacity1, y: y1 }}>
-          <div className="flex gap-2 flex-wrap mb-4">
-            <Chip variant="synthetic">Synthetic Data — clearly labelled</Chip>
-            <Chip variant="simulation">Simulation</Chip>
-            <Chip variant="ai">Bangla Voice-ready</Chip>
+    <div className="overflow-clip">
+      {/* HERO — premium */}
+      <section className="section-pad pt-10 md:pt-16 pb-8 grid lg:grid-cols-2 gap-10 items-start relative">
+        {/* mesh */}
+        <div className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[1200px] h-[700px] bg-[radial-gradient(500px_300px_at_15%_20%,rgba(30,122,70,.16),transparent),radial-gradient(600px_360px_at_80%_10%,rgba(242,169,0,.14),transparent),radial-gradient(700px_400px_at_50%_80%,rgba(14,59,38,.06),transparent)] opacity-70 blur-[0.5px]"/>
+
+        <motion.div initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:0.7, ease:[0.22,1,0.36,1]}}>
+          <div className="flex gap-2 flex-wrap mb-5">
+            <Chip variant="synthetic">Synthetic data · clearly labelled</Chip>
+            <Chip variant="ai">Simulation · M9 agent-based</Chip>
+            <Chip variant="balanced">Voice-ready · Offline-first</Chip>
           </div>
-          <h1 className="font-display font-bold text-[40px] md:text-[64px] leading-[0.95] tracking-tight">
-            Plant right.
-            <br />
-            <span className="text-primary">Harvest right.</span>
-            <br />
-            Sell right.
+          <h1 className="font-display font-[800] text-[42px] md:text-[68px] leading-[0.92] tracking-[-0.02em]">
+            ঠিক ফসল,<br/>ঠিক সময়,<br/><span className="text-primary relative inline-block">ঠিক দাম।<span className="absolute -bottom-2 left-0 w-full h-[8px] bg-harvest/30 -rotate-1"/></span>
           </h1>
-          <p className="mt-4 font-display text-xl text-muted leading-relaxed max-w-[48ch]">
-            ফসলঘড়ি — ঠিক ফসল, ঠিক সময়, ঠিক দাম। FosolGhori coordinates sowing across Bangladesh to prevent gluts, cut waste, stabilize prices.
+          <p className="font-display font-bold text-[18px] md:text-[26px] mt-4 tracking-tight">Plant right. Harvest right. Sell right.</p>
+          <p className="text-muted text-[16px] md:text-[17px] leading-relaxed mt-4 max-w-[56ch]">
+            FosolGhori is the <span className="font-semibold text-ink">Crop Clock coordination layer</span> for Bangladesh. When Faridpur Sadar plants 42% more onion after a high-price year, our herding-aware allocator shifts part to mustard, books cold storage early, pools a truck — cutting loss frequency from 34% to 11% in simulation.
           </p>
-          <p className="mt-3 text-[15px] text-muted max-w-[48ch] leading-relaxed">
-            Last season, Faridpur Sadar alone sowed 42% more onion because prices were high. 14 weeks later, price crashed 34%. This cycle repeats every year. We break it.
-          </p>
-          <div className="flex gap-3 mt-6 flex-wrap">
-            <button onClick={() => setPage('observatory')} className="btn-primary">Open Observatory →</button>
-            <button onClick={() => setPage('planner')} className="btn-secondary">Try Plant Planner (Bangla)</button>
+
+          <div className="flex gap-3 mt-7 flex-wrap">
+            <motion.button whileHover={{scale:1.02}} whileTap={{scale:0.97}} onClick={()=>setPage('observatory')} className="btn-primary rounded-full px-6 py-3.5 text-[14px] font-bold shadow-[0_12px_24px_rgba(30,122,70,.22)]">Open the prototype →</motion.button>
+            <motion.button whileHover={{scale:1.02}} whileTap={{scale:0.97}} onClick={()=>setPage('planner')} className="btn-secondary rounded-full px-6 py-3.5 text-[14px]">Try Plant Planner (BN) 🎙️</motion.button>
           </div>
-          <div className="grid grid-cols-3 gap-3 mt-8 max-w-[520px]">
-            <StatCard label="Waste avoided" value={`${IMPACT.tonnesSaved}t`} sub="Synthetic mock series" trend="+38% stability" />
-            <StatCard label="Farmers in sim" value={`${(IMPACT.farmersServed / 1000).toFixed(1)}k`} sub="Across 8 upazilas" />
-            <StatCard label="Volatility cut" value={`-${IMPACT.volatilityReduction}%`} sub="Coordinated vs naive" />
+
+          <div className="grid grid-cols-3 gap-3 mt-10 max-w-[560px]">
+            <StatCard label="Volatility cut" value={`-${IMPACT.volatilityReduction}%`} sub="Sim coordinated vs naive" trend="Glut dampened"/>
+            <StatCard label="Tonnes saved" value={`${IMPACT.tonnesSaved}t`} sub="Storage + pooled truck mock"/>
+            <StatCard label="Farmers" value={`${(IMPACT.farmersServed/1000).toFixed(1)}k`} sub="S-tier synthetic · 100 upazilas"/>
+          </div>
+
+          {/* trust strip */}
+          <div className="mt-8 flex flex-wrap gap-2 items-center text-[11px] text-muted">
+            <span className="font-semibold">Proof:</span>
+            <span className="px-2 py-1 rounded-full bg-white border">BBS 31M agri jobs</span>
+            <span className="px-2 py-1 rounded-full bg-white border">CPD markup 10-116%</span>
+            <span className="px-2 py-1 rounded-full bg-white border">FAO loss 20-40%</span>
+            <span className="opacity-60">· sources in docs/market-research.md</span>
           </div>
         </motion.div>
-        <div className="relative">
+
+        <motion.div initial={{opacity:0,scale:0.96,y:12}} animate={{opacity:1,scale:1,y:0}} transition={{duration:0.8, delay:0.15, ease:[0.22,1,0.36,1]}} className="relative lg:sticky lg:top-[112px]">
           <CropClock />
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            className="absolute -bottom-6 -left-4 md:left-0 card p-4 max-w-[300px]"
-          >
-            <p className="text-xs font-bold tracking-widest uppercase text-muted">TODAY IN CLOCK</p>
-            <p className="font-display font-semibold mt-1">পেঁয়াজ রোপণ শেষ, সরিষা শুরু</p>
-            <p className="text-xs text-muted mt-1">Week 44 · Soil loam · Water low — Mustard optimal, Onion glut risk {'>'} 1.42x</p>
-            <div className="flex gap-2 mt-2">
-              <Chip variant="glut">Glut risk: Onion</Chip>
-              <Chip variant="balanced">Safe: Mustard</Chip>
-            </div>
-          </motion.div>
-        </div>
+        </motion.div>
       </section>
 
-      {/* SCROLL STORY */}
-      <section className="section-pad py-20 bg-surface border-y border-border">
-        <SectionTitle kicker="The Problem" title="Same price signal → everyone plants same → price crash." subtitle="We call it the onion cycle. Farmers chase last season's high price, oversupply at same week, dump at loss, waste rots, retailer triples price. No one wins except intermediaries." />
-        <div className="grid md:grid-cols-3 gap-6 mt-10">
+      {/* SCROLL STORY — glut cycle */}
+      <section className="section-pad py-20 bg-white border-y border-black/5 relative">
+        <SectionTitle kicker="The glut story" title="Same seed, same week, same haat — then price collapse." subtitle="Bangladesh smallholders (<3 bigha) follow last season's high price. No one sees the flood coming. 14 weeks later, trucks queue, price crashes below cost, perishables rot."/>
+        <div className="grid md:grid-cols-3 gap-5 mt-10">
           {[
-            { step: '01', title: 'Last year onion high', bn: 'গত বছর দাম বেশি', desc: 'Tk 65/kg at W0. News spreads, every farmer decides onion.', stat: '42% acreage ↑' },
-            { step: '02', title: 'Sow together, harvest together', bn: 'একসাথে রোপণ, একসাথে তোলা', desc: 'No coordination. All upazilas peak same 2-week window.', stat: '1.42x oversupply' },
-            { step: '03', title: '14 weeks later: crash', bn: '14 সপ্তাহ পর: ধস', desc: 'Farm gate 28 Tk, cost 32 Tk. 18% rots. Retail still 58 Tk.', stat: '-34% price' },
-          ].map((s) => (
-            <Card key={s.step} className="p-6">
-              <p className="text-xs font-mono text-muted">{s.step}</p>
-              <p className="font-display font-bold text-lg mt-2">{s.title}</p>
-              <p className="text-xs font-semibold text-primary">{s.bn}</p>
-              <p className="text-sm text-muted mt-2 leading-relaxed">{s.desc}</p>
-              <p className="font-display font-bold text-2xl mt-4 text-glut">{s.stat}</p>
-            </Card>
+            {step:'01', title:'Price high last year', bn:'গতবার দাম চড়া', desc:'Onion Tk 65/kg. Every tea stall says plant onion. Farmers in Faridpur Sadar + Rajbari Sadar decide onion.', stat:'+42% acreage', color:'bg-harvest'},
+            {step:'02', title:'Sow & harvest together', bn:'একসাথে বপন, একসাথে তোলা', desc:'No quota, no visibility. All upazilas peak same 2-week window. Collectors overwhelmed.', stat:'1.42x supply', color:'bg-primary'},
+            {step:'03', title:'Crash + rot', bn:'ধস + পচন', desc:'Farm gate Tk 28/kg < cost Tk 32. Must sell or rot. 18% waste. Retail still Tk 58 after 2 months.', stat:'-34% price', color:'bg-glut'},
+          ].map((s,i)=>(
+            <motion.div key={s.step} {...fadeUp} transition={{...fadeUp.transition, delay:i*0.08}}>
+              <Card className="p-6 h-full group hover:shadow-[0_16px_32px_rgba(0,0,0,.06)]">
+                <div className="flex items-center gap-3"><span className={`w-8 h-8 rounded-full grid place-items-center text-white font-bold text-xs ${s.color}`}>{s.step}</span><span className="text-xs font-mono text-muted">Week {i===0?0:i===1?6:14}</span></div>
+                <p className="font-display font-bold text-[18px] mt-4">{s.title}</p>
+                <p className="text-xs font-semibold text-primary">{s.bn}</p>
+                <p className="text-[13px] text-muted mt-3 leading-relaxed">{s.desc}</p>
+                <p className="font-display font-[800] text-[24px] mt-5 tracking-tight">{s.stat}</p>
+                <div className="mt-4 h-px bg-border/60"/>
+                <p className="text-[11px] text-muted mt-3">Evidence: DAE acreage, DAM prices, CPD margins — see docs.</p>
+              </Card>
+            </motion.div>
           ))}
         </div>
       </section>
 
-      {/* CHAOS VS COORDINATED */}
+      {/* CHAOS VS COORDINATED — draggable divider */}
       <section className="section-pad py-20">
-        <div className="grid lg:grid-cols-2 gap-0 rounded-[20px] overflow-hidden border border-border shadow-soft">
-          <div className="bg-[#FEF2F0] p-8 md:p-10">
-            <Chip variant="glut">CHAOS · NAIVE PLANTING</Chip>
-            <h3 className="font-display font-bold text-[28px] mt-4 leading-tight">Everyone plants onion because it was profitable.</h3>
-            <div className="grid gap-4 mt-6">
-              <ChaosCard chaos title="Price at harvest" metric="Tk 18/kg" desc="Below cost. Farmer sells at loss to avoid total rot." />
-              <ChaosCard chaos title="Waste" metric="18-26%" desc="No cold storage slot. Tomatoes rot in field. 1,280t lost in region." />
-              <ChaosCard chaos title="Income frequency of loss" metric="34%" desc="1 in 3 seasons farmer loses money on onion bet." />
-            </div>
-          </div>
-          <div className="bg-[#ECF6EE] p-8 md:p-10">
-            <Chip variant="balanced">COORDINATED · FOSOLGHORI</Chip>
-            <h3 className="font-display font-bold text-[28px] mt-4 leading-tight">Village quota + price fan + storage booking steers diversity.</h3>
-            <div className="grid gap-4 mt-6">
-              <ChaosCard title="Price stabilized" metric="Tk 36/kg" desc="Fan predicts balanced 32-44 Tk. Mustard alternative keeps floor." />
-              <ChaosCard title="Waste" metric="4-6%" desc="Storage map books early, pooled trucks, lot aggregation fees shared." />
-              <ChaosCard title="Loss frequency" metric="11%" desc="Profit band clearly shown, downside capped with storage hedge." />
-            </div>
-            <button onClick={() => setPage('simlab')} className="btn-primary mt-6 w-full">See simulation tick →</button>
-          </div>
-        </div>
+        <SectionTitle kicker="Coordination proof" title="Chaos vs Coordinated — same season, two policies." subtitle="Left: naive broadcast advice (everyone switches together) → herding, crash. Right: FosolGhori probabilistic quotas + storage booking → staggered arrivals, stable price."/>
+        <SplitDemo />
       </section>
 
-      {/* SIX PILLARS */}
-      <section className="section-pad py-20 bg-surface">
-        <SectionTitle kicker="Platform" title="Six pillars — one coordinated loop." subtitle="Each screen is a functional prototype with synthetic data, motion and backend contract defined." />
+      {/* SIX PILLARS — with live mini demos */}
+      <section className="section-pad py-20 bg-[#FCFBF7] border-y border-black/5">
+        <SectionTitle kicker="Platform" title="Six pillars — one outcome: taka gained, tonnes saved." subtitle="Each pillar is a real module with evaluation, model card, and deterministic fallback (Phase 2). Phase 1 shows static interactive prototype."/>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
-          {PILLARS.map((p) => (
-            <Card key={p.k} className="p-6 hover:shadow-soft transition-shadow">
-              <div className="w-10 h-10 rounded-lg bg-surface2 grid place-items-center text-xl">{p.icon}</div>
-              <p className="font-display font-bold mt-4">{p.k}</p>
-              <p className="text-xs font-semibold text-primary">{p.t}</p>
-              <p className="text-sm text-muted mt-2 leading-relaxed">{p.d}</p>
-              <div className="mt-3 flex gap-1.5">
-                <Chip variant="synthetic">Synthetic</Chip>
-                <Chip variant="default">UI ready</Chip>
-              </div>
-            </Card>
+          {[
+            {k:'Observatory', t:'Glut early warning', d:'Choropleth supply-demand index, 8-16w ahead, pulsing hotspots, flood ripple scenario. k-anon ≥20.', icon:'🛰️', color:'bg-sky/10'},
+            {k:'Plant Planner', t:'Personal plan + why', d:'Profit P10-P90, risk band, soil suitability, village quota 72/120, declare-intent updates regional supply. Fairness audit.', icon:'🧭', color:'bg-growth/10'},
+            {k:'Simulation Lab', t:'Naive vs FosolGhori', d:'Agent market (farmers, aggregators, wholesalers, storage, consumers) with weather shocks. 100 seeds ×5 seasons, CI.', icon:'🔬', color:'bg-ai/10'},
+            {k:'Price Radar', t:'Fan forecast + DP', d:'Hierarchical LightGBM quantile fan, sell/store/process optimal stopping, what-if wait slider with odometer.', icon:'📡', color:'bg-harvest/10'},
+            {k:'Lots & Match', t:'Pool + fair price', d:'Crates drag to lot, truck-fill meter, constraint match qty/grade/distance/window, benchmark cost-plus percentile.', icon:'📦', color:'bg-primary/10'},
+            {k:'Storage & Trail', t:'Coldchain + transparency', d:'Spatial search <200ms GiST, capacity breathing rings, booking, spoilage M5, price trail waterfall margin reconciliation.', icon:'❄️', color:'bg-glut/10'},
+          ].map((p,i)=>(
+            <motion.div key={p.k} {...fadeUp} transition={{...fadeUp.transition, delay:i*0.05}}>
+              <Card hover className="p-6 h-full">
+                <div className={`w-11 h-11 rounded-[12px] grid place-items-center text-xl border ${p.color}`}>{p.icon}</div>
+                <p className="font-display font-bold text-[17px] mt-4">{p.k}</p>
+                <p className="text-xs font-bold tracking-wide text-primary mt-1">{p.t}</p>
+                <p className="text-[13px] text-muted mt-2 leading-relaxed">{p.d}</p>
+                <div className="mt-4 flex gap-1.5 flex-wrap"><Chip variant="synthetic">Synthetic</Chip><Chip variant="ai">M{['8','1','9','2','6','5'][i]}</Chip></div>
+              </Card>
+            </motion.div>
           ))}
         </div>
       </section>
 
-      {/* AUDIENCES */}
+      {/* Audiences */}
       <section className="section-pad py-20">
-        <div className="grid lg:grid-cols-3 gap-6">
-          <Card className="p-6">
-            <p className="text-xs tracking-widest uppercase font-bold text-muted">FOR FARMERS</p>
-            <p className="font-display font-bold text-xl mt-2">আবাদ পরিকল্পনা</p>
-            <p className="text-sm text-muted mt-2 leading-relaxed">Voice: 'আমার ৩ বিঘা...' → get best crop with profit band, reason in Bangla, village quota check.</p>
-            <ul className="text-sm mt-3 list-disc pl-5 text-muted space-y-1">
-              <li>Primary + 3 alternatives ranked by profit</li>
-              <li>P10/P90 downside explicit</li>
-              <li>Why panel cites glut index, soil</li>
-            </ul>
-          </Card>
-          <Card className="p-6">
-            <p className="text-xs tracking-widest uppercase font-bold text-muted">FOR CO-OP & ARATDAR</p>
-            <p className="font-display font-bold text-xl mt-2">Lots, aggregation, trail</p>
-            <p className="text-sm text-muted mt-2 leading-relaxed">Build pooled lots from crates, auto-match buyers, see price trail farmer {'->'} retail and shared margin.</p>
-            <ul className="text-sm mt-3 list-disc pl-5 text-muted space-y-1">
-              <li>Drag crates → lot weight live</li>
-              <li>Match engine scores buyer fit</li>
-              <li>Trail: farmer keeps Tk 28, retail 58</li>
-            </ul>
-          </Card>
-          <Card className="p-6">
-            <p className="text-xs tracking-widest uppercase font-bold text-muted">FOR POLICY & STORAGE</p>
-            <p className="font-display font-bold text-xl mt-2">Storage & impact map</p>
-            <p className="text-sm text-muted mt-2 leading-relaxed">Storage finder with capacity, cold chain optimization, impact dashboard proving volatility reduction.</p>
-            <ul className="text-sm mt-3 list-disc pl-5 text-muted space-y-1">
-              <li>Live capacity bar, rate/day</li>
-              <li>Booking flow with crop filter</li>
-              <li>Impact: Tk 342 lakh gained</li>
-            </ul>
-          </Card>
+        <SectionTitle kicker="Users" title="Built for 5 audiences — farmer first, policy powerful." />
+        <div className="grid md:grid-cols-5 gap-4 mt-8">
+          {[
+            {name:'Abdul Karim', bn:'আব্দুল করিম', role:'Farmer · 3 bigha', need:'What to plant? When to sell? Fair price? Voice.', accent:'border-primary/20'},
+            {name:'Shahida Begum', bn:'শাহিদা বেগম', role:'Co-op · 120 members', need:'Pool lots, reach buyers, book truck+storage.', accent:'border-harvest/20'},
+            {name:'Mizanur', bn:'মিজানুর', role:'Aratdar · Dhaka', need:'Reliable volume, advance visibility, fewer disputes.', accent:'border-sky/20'},
+            {name:'Rafiqul', bn:'রফিকুল', role:'Cold-storage owner', need:'Fill 3000T capacity with right produce at fair rates.', accent:'border-glut/20'},
+            {name:'Dr. Nasima', bn:'নাসিমা', role:'Policy analyst', need:'Glut early warning by upazila, test interventions.', accent:'border-ai/20'},
+          ].map((a,i)=>(
+            <motion.div key={a.name} {...fadeUp} transition={{...fadeUp.transition, delay:i*0.06}}>
+              <Card className={`p-5 h-full border-2 ${a.accent}`}>
+                <p className="font-bold text-[15px]">{a.name}</p>
+                <p className="text-[11px] text-primary font-semibold">{a.bn}</p>
+                <p className="text-[11px] text-muted">{a.role}</p>
+                <p className="text-[12px] mt-3 leading-snug">{a.need}</p>
+              </Card>
+            </motion.div>
+          ))}
         </div>
       </section>
 
-      {/* SDG + PRICING + FAQ */}
-      <section className="section-pad py-20 bg-primaryDeep text-white rounded-t-[32px]">
-        <div className="grid lg:grid-cols-3 gap-10">
+      {/* SDG + Pricing + FAQ — glass */}
+      <section className="section-pad py-20 bg-primaryDeep text-white relative overflow-hidden rounded-[28px] mx-3 md:mx-8">
+        <div className="absolute inset-0 bg-[radial-gradient(600px_300px_at_10%_10%,rgba(255,200,61,.14),transparent),radial-gradient(500px_400px_at_90%_20%,rgba(79,209,139,.12),transparent)]"/>
+        <div className="relative grid lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
-            <p className="text-xs tracking-widest uppercase font-bold opacity-60">SDG ALIGNMENT</p>
-            <h3 className="font-display text-[28px] font-bold mt-3 leading-tight">Zero Hunger (2), Responsible Consumption (12), No Poverty (1)</h3>
-            <div className="grid sm:grid-cols-3 gap-4 mt-6">
-              <div className="bg-white/10 rounded-xl p-4">
-                <p className="font-display font-bold">12.3 — Halve food waste</p>
-                <p className="text-sm opacity-80 mt-1">Coordinate harvest, storage booking → waste 18% → 5% in sim.</p>
-              </div>
-              <div className="bg-white/10 rounded-xl p-4">
-                <p className="font-display font-bold">2.4 — Resilient farming</p>
-                <p className="text-sm opacity-80 mt-1">Diversified cropping via village quota, soil-smart advice.</p>
-              </div>
-              <div className="bg-white/10 rounded-xl p-4">
-                <p className="font-display font-bold">1.4 — Stable income</p>
-                <p className="text-sm opacity-80 mt-1">Loss frequency 34% → 11%, volatility -38%, gain Tk 342L (sim).</p>
-              </div>
+            <p className="text-[11px] tracking-[0.18em] uppercase font-bold opacity-60">SDG · Impact</p>
+            <h3 className="font-display text-[28px] md:text-[34px] font-bold leading-[1.05] mt-3">Zero Hunger (2.3) · Responsible Consumption (12.3) · No Poverty (1.4)</h3>
+            <div className="grid sm:grid-cols-3 gap-4 mt-8">
+              <div className="bg-white/[0.08] rounded-[14px] p-4 border border-white/10 backdrop-blur"><p className="font-bold">12.3 Halve waste</p><p className="text-[13px] opacity-80 mt-2 leading-snug">Storage exchange + pooled logistics cuts waste 18%→5% in simulation, 1280t saved S-tier.</p></div>
+              <div className="bg-white/[0.08] rounded-[14px] p-4 border border-white/10"><p className="font-bold">2.4 Resilient farming</p><p className="text-[13px] opacity-80 mt-2">Quotas + soil suitability + rotation checks, mustard 75d vs onion 120d.</p></div>
+              <div className="bg-white/[0.08] rounded-[14px] p-4 border border-white/10"><p className="font-bold">1.4 Income stability</p><p className="text-[13px] opacity-80 mt-2">Loss freq 34%→11%, volatility -38%, Tk 342 lakh gained (sim, labelled).</p></div>
+            </div>
+            <div className="mt-8 grid sm:grid-cols-3 gap-3 text-[12px]">
+              <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-harvest"/>Synthetic data chip everywhere</div>
+              <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-ai"/>Simulation chip + CI</div>
+              <div className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-growth"/>Why panel cites M1-M9 numbers</div>
             </div>
           </div>
-          <div className="bg-white text-ink rounded-xl p-6">
-            <p className="text-xs font-bold tracking-widest uppercase text-muted">PRICING (MOCK)</p>
-            <p className="font-display font-bold text-2xl mt-2">Free farmer tier</p>
-            <ul className="text-sm mt-3 space-y-2">
-              <li>✔︎ Voice planner, up to 5 bigha, weekly alerts</li>
-              <li>✔︎ Observatory read-only</li>
-              <li>✔︎ Storage lookup</li>
+          <div className="bg-white text-ink rounded-[18px] p-6 shadow-[0_16px_40px_rgba(0,0,0,.18)]">
+            <p className="text-[11px] font-bold tracking-widest uppercase text-muted">Pricing preview</p>
+            <p className="font-display font-[800] text-[22px] mt-2">Free farmer · Tk 499 co-op</p>
+            <ul className="text-[13px] mt-3 space-y-2 leading-relaxed">
+              <li>✔︎ Voice planner, 5 bigha, weekly alerts, offline queue</li>
+              <li>✔︎ Observatory read-only, storage lookup &lt;200ms</li>
+              <li>✔︎ Lots builder, match score breakdown, price trail</li>
             </ul>
-            <p className="font-display font-bold text-lg mt-4">Co-op Tk 499/mo (sim)</p>
-            <p className="text-sm text-muted">Lot builder, match, pooled transport, booking API</p>
-            <button className="btn-primary mt-4 w-full">See Impact →</button>
+            <button onClick={()=>setPage('impact')} className="btn-primary w-full mt-5 rounded-full">See Impact dashboard →</button>
+            <p className="text-[11px] text-muted mt-3">Roadmap: bankable PDF for input credit, Farmer Card ID when approved.</p>
           </div>
         </div>
 
-        <div className="mt-14">
-          <p className="text-xs tracking-widest uppercase font-bold opacity-60">FAQ</p>
-          <div className="grid md:grid-cols-2 gap-4 mt-4">
-            {[
-              { q: 'Is this real data?', a: 'No. All data is synthetic and labelled. Chips show Synthetic / Simulation. Real backend would connect to DAE, BMD, BBS.' },
-              { q: 'How does village quota work?', a: 'Per village per crop cap, e.g., 120 bigha mustard. Remaining 72 shown. Prevents everyone planting same.' },
-              { q: 'Does it work offline?', a: 'Design is offline-first. Planner text works offline; syncs price fan when online. Voice IVR fallback.' },
-              { q: 'What stops manipulation?', a: 'Transparent trail, co-op audit log, profit band with P10/P90 not point estimate, AI explanation disclosure.' },
-            ].map((f) => (
-              <div key={f.q} className="bg-white/10 rounded-xl p-5">
-                <p className="font-semibold">{f.q}</p>
-                <p className="text-sm opacity-80 mt-1 leading-relaxed">{f.a}</p>
-              </div>
-            ))}
-          </div>
+        <div className="relative mt-14 grid md:grid-cols-2 gap-4">
+          {[
+            {q:'Is this real farmer data?', a:'No. All numbers are synthetic and labelled with Synthetic data chip. Real pilot would need consent + DAE partnership. Geo from Humdata COD-AB-BGD CC BY-SA.'},
+            {q:'How avoid herding?', a:'Probabilistic quotas (randomized proportional allocation) — not everyone gets same advice. Village quota 120 bigha mustard, remaining 72 shown. Fairness audit by size/gender/remoteness.'},
+            {q:'Offline?', a:'Dexie IndexedDB queue + Serwist PWA. Text planner works offline, syncs price fan when online. Voice fallback typed.'},
+            {q:'Why different from Sadai/Khamari?', a:'We are coordination layer: allocation optimizer M1 + simulation evidence M9 + storage exchange + transparent trail. Complement, not replace.'},
+          ].map(f=>(
+            <div key={f.q} className="bg-white/10 rounded-[14px] p-5 border border-white/10 backdrop-blur">
+              <p className="font-semibold text-[14px]">{f.q}</p>
+              <p className="text-[13px] opacity-80 mt-2 leading-relaxed">{f.a}</p>
+            </div>
+          ))}
         </div>
       </section>
+
+      {/* Final CTA */}
+      <section className="section-pad py-16 text-center">
+        <motion.div {...fadeUp}>
+          <p className="font-display font-[800] text-[28px] md:text-[40px] leading-tight">Plant right. Harvest right.<br/>Sell right.</p>
+          <p className="text-muted mt-3 max-w-xl mx-auto">Every visible control works or is clearly labelled prototype. No lorem ipsum. No dead buttons. Professional motion, 60fps, WCAG AA.</p>
+          <div className="flex justify-center gap-3 mt-6">
+            <button onClick={()=>setPage('observatory')} className="btn-primary rounded-full px-7 py-3.5">Open Observatory →</button>
+            <button onClick={()=>setPage('simlab')} className="btn-secondary rounded-full px-6 py-3.5">Simulation Lab</button>
+          </div>
+        </motion.div>
+      </section>
+    </div>
+  );
+};
+
+// Professional split demo with draggable divider
+const SplitDemo: React.FC = ()=>{
+  const [pos,setPos]=useState(50);
+  const ref=useRef<HTMLDivElement>(null);
+  return (
+    <div ref={ref} className="relative mt-8 rounded-[20px] overflow-hidden border border-border shadow-soft h-[520px] md:h-[480px] bg-white select-none">
+      <div className="absolute inset-0 grid grid-cols-2">
+        {/* CHAOS */}
+        <div className="bg-[#FEF2F0] p-8 overflow-hidden">
+          <Chip variant="glut">CHAOS · Naive broadcast</Chip>
+          <h4 className="font-display font-bold text-[22px] leading-tight mt-4">Trucks pile same week, price collapses.</h4>
+          <svg viewBox="0 0 320 180" className="w-full mt-6">
+            {Array.from({length:14}).map((_,i)=>{ const x=8+i*21+Math.random()*6; const y=60+(i%2?18:-10)+Math.random()*8; return <g key={i}><rect x={x} y={y} width={20} height={11} rx={3} fill="#D9593B"/><circle cx={x+5} cy={y+13} r={2.8} fill="#0E3B26"/><circle cx={x+14} cy={y+13} r={2.8} fill="#0E3B26"/></g>})}
+            <path d="M 10 130 Q 80 80 160 140 T 310 160" fill="none" stroke="#D9593B" strokeWidth={2.5} strokeDasharray="5 5"/>
+          </svg>
+          <div className="mt-6 space-y-3 text-sm">
+            <p><b>Price:</b> Tk 18/kg below cost · <b>Waste:</b> 22% · <b>Loss freq:</b> 34%</p>
+            <div className="h-2 bg-white rounded-full overflow-hidden border"><div className="h-full w-[92%] bg-glut"/></div>
+          </div>
+        </div>
+        {/* COORDINATED */}
+        <div className="bg-[#EEF6EB] p-8 overflow-hidden">
+          <Chip variant="balanced">COORDINATED · FosolGhori</Chip>
+          <h4 className="font-display font-bold text-[22px] leading-tight mt-4">Staggered arrivals, storage booked, price stable.</h4>
+          <svg viewBox="0 0 320 180" className="w-full mt-6">
+            {Array.from({length:6}).map((_,i)=>{ const x=18+i*38; const y=70+(i%2? -12:12); return <g key={i}><rect x={x} y={y} width={20} height={11} rx={3} fill="#1E7A46"/><circle cx={x+5} cy={y+13} r={2.8} fill="#0E3B26"/><circle cx={x+14} cy={y+13} r={2.8} fill="#0E3B26"/></g>})}
+            <path d="M 10 100 Q 80 90 160 95 T 310 92" fill="none" stroke="#1E7A46" strokeWidth={2.5}/>
+          </svg>
+          <div className="mt-6 space-y-3 text-sm">
+            <p><b>Price:</b> Tk 36/kg stable · <b>Waste:</b> 5% · <b>Loss freq:</b> 11%</p>
+            <div className="h-2 bg-white rounded-full overflow-hidden border"><div className="h-full w-[38%] bg-growth"/></div>
+          </div>
+        </div>
+      </div>
+
+      {/* Divider */}
+      <motion.div style={{left:`${pos}%`}} className="absolute top-0 bottom-0 w-px bg-border z-20">
+        <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 left-0 w-10 h-10 rounded-full bg-white border shadow-lg grid place-items-center cursor-col-resize">↔</div>
+      </motion.div>
+      <div className="absolute top-0 bottom-0 z-10" style={{width:`${pos}%`}} onMouseMove={e=>{
+        if(e.buttons!==1) return;
+        const rect=ref.current?.getBoundingClientRect(); if(!rect) return;
+        const p=((e.clientX-rect.left)/rect.width)*100; setPos(Math.max(20,Math.min(80,p)));
+      }} />
+      <input type="range" min={20} max={80} value={pos} onChange={e=>setPos(Number(e.target.value))} className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[200px] accent-primary z-30"/>
     </div>
   );
 };
