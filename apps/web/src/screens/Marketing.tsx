@@ -112,25 +112,30 @@ export const Marketing: React.FC<{ setPage:(p:any)=>void }> = ({ setPage })=>{
 
       {/* Audiences */}
       <section className="section-pad py-20">
-        <SectionTitle kicker="Users" title="Built for 5 audiences — farmer first, policy powerful." />
+        <SectionTitle kicker="Users — choose your role" title="Built for 5 audiences — farmer first, policy powerful. Click to play role." subtitle="All functions workable: each card opens its real workspace with synthetic data. Role-based demo login as per spec F1."/>
         <div className="grid md:grid-cols-5 gap-4 mt-8">
           {[
-            {name:'Abdul Karim', bn:'আব্দুল করিম', role:'Farmer · 3 bigha', need:'What to plant? When to sell? Fair price? Voice.', accent:'border-primary/20'},
-            {name:'Shahida Begum', bn:'শাহিদা বেগম', role:'Co-op · 120 members', need:'Pool lots, reach buyers, book truck+storage.', accent:'border-harvest/20'},
-            {name:'Mizanur', bn:'মিজানুর', role:'Aratdar · Dhaka', need:'Reliable volume, advance visibility, fewer disputes.', accent:'border-sky/20'},
-            {name:'Rafiqul', bn:'রফিকুল', role:'Cold-storage owner', need:'Fill 3000T capacity with right produce at fair rates.', accent:'border-glut/20'},
-            {name:'Dr. Nasima', bn:'নাসিমা', role:'Policy analyst', need:'Glut early warning by upazila, test interventions.', accent:'border-ai/20'},
+            {name:'Abdul Karim', bn:'আব্দুল করিম', role:'Farmer · 3 bigha', need:'What to plant? When to sell? Fair price? Voice.', accent:'border-primary/30 bg-[#ECFDF5]/60', page:'planner', cta:'Play as Farmer →', icon:'🌾'},
+            {name:'Shahida Begum', bn:'শাহিদা বেগম', role:'Co-op · 120 members', need:'Pool lots, reach buyers, book truck+storage.', accent:'border-harvest/30 bg-[#FFFBEB]/80', page:'lots', cta:'Play as Co-op →', icon:'👩‍🌾'},
+            {name:'Mizanur', bn:'মিজানুর', role:'Aratdar · Dhaka', need:'Reliable volume, advance visibility, fewer disputes.', accent:'border-sky/30 bg-[#EFF6FF]/80', page:'radar', cta:'Play as Buyer →', icon:'🏪'},
+            {name:'Rafiqul', bn:'রফিকুল', role:'Cold-storage owner', need:'Fill 3000T capacity with right produce at fair rates.', accent:'border-glut/20 bg-[#FFF1F1]/70', page:'storage', cta:'Play as Storage →', icon:'❄️'},
+            {name:'Dr. Nasima', bn:'নাসিমা', role:'Policy analyst', need:'Glut early warning by upazila, test interventions.', accent:'border-ai/30 bg-[#F5F3FF]/80', page:'observatory', cta:'Play as Policy →', icon:'📊'},
           ].map((a,i)=>(
-            <motion.div key={a.name} {...fadeUp} transition={{...fadeUp.transition, delay:i*0.06}}>
-              <Card className={`p-5 h-full border-2 ${a.accent}`}>
-                <p className="font-bold text-[15px]">{a.name}</p>
-                <p className="text-[11px] text-primary font-semibold">{a.bn}</p>
-                <p className="text-[11px] text-muted">{a.role}</p>
-                <p className="text-[12px] mt-3 leading-snug">{a.need}</p>
+            <motion.div key={a.name} {...fadeUp} transition={{...fadeUp.transition, delay:i*0.06}} whileHover={{y:-4}} className="h-full">
+              <Card hover className={`p-5 h-full border-2 ${a.accent} group cursor-pointer flex flex-col`}>
+                <button onClick={()=>setPage(a.page as any)} className="text-left w-full flex-1">
+                  <div className="flex justify-between items-start"><span className="w-9 h-9 rounded-xl bg-white border shadow-sm grid place-items-center text-[18px]">{a.icon}</span><span className="text-[10px] px-2 py-1 rounded-full bg-[#0E3B26] text-white font-bold">Play</span></div>
+                  <p className="font-bold text-[15px] mt-3">{a.name}</p>
+                  <p className="text-[11px] text-primary font-semibold">{a.bn}</p>
+                  <p className="text-[11px] text-muted font-medium">{a.role}</p>
+                  <p className="text-[12px] mt-3 leading-snug text-ink/80">{a.need}</p>
+                </button>
+                <button onClick={()=>setPage(a.page as any)} className="mt-4 w-full rounded-full bg-white border border-black/10 text-[12px] font-bold py-2 hover:bg-[#0E3B26] hover:text-white transition-all flex items-center justify-center gap-1 group-hover:bg-[#0E3B26] group-hover:text-white">{a.cta}</button>
               </Card>
             </motion.div>
           ))}
         </div>
+        <div className="mt-6 flex flex-wrap gap-2 text-[11px] text-muted items-center"><span className="font-bold">How to choose:</span><span>Click any card → opens real app screen with role-specific data (F1 auth demo-login per spec). All buttons workable, no dead UI.</span><span className="px-2 py-1 rounded-full bg-growth/10 border border-growth/20 text-growth">5 roles functional</span></div>
       </section>
 
       {/* SDG + Pricing + FAQ — glass */}

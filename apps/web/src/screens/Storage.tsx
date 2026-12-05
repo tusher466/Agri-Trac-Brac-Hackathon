@@ -22,11 +22,11 @@ export const Storage: React.FC = () => {
 
   return (
     <div className="section-pad py-8">
-      <div className="flex flex-wrap justify-between gap-4">
+      <div className="flex flex-wrap justify-between gap-4 items-start">
         <SectionTitle kicker="Storage Map" title="কাছের হিমাগার — খালি জায়গা, ভাড়া, বুকিং" subtitle="Find nearest cold storage with live capacity bar, per ton per day rate, supported crops. Mock facilities based on real district pattern. All synthetic." />
         <div className="flex gap-2">
-          <Chip variant="synthetic">STORAGE_LIST 4 (mock)</Chip>
-          <Chip variant="default">Live capacity mock</Chip>
+          <div className="bg-[#FFFBEB] border border-amber-200 rounded-[12px_0_12px_0] px-3 py-1.5 text-[11px] font-semibold shadow-sm">STORAGE_LIST · 4 facilities</div>
+          <div className="bg-white border border-black/5 rounded-full px-3 py-1.5 text-[11px] font-semibold shadow-sm flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-growth animate-pulse"/>Live capacity</div>
         </div>
       </div>
 
@@ -140,7 +140,7 @@ export const Storage: React.FC = () => {
                   <div className="flex justify-between text-sm"><span>Expected uplift (from Radar)</span><span className="font-mono font-bold text-growth">+Tk {(0.4 * 1000 * 4 * (days / 18)).toFixed(0)}</span></div>
                   <div className="flex justify-between text-sm font-bold pt-2 border-t border-border"><span>Net gain mock</span><span className="text-primary">Tk {(0.4 * 1000 * 4 * (days / 18) - 0.4 * selected.ratePerTonDay * days).toFixed(0)}</span></div>
                 </div>
-                <button className="btn-primary w-full mt-4">Confirm booking (mock SM→)</button>
+                <button onClick={()=>alert('Booking confirmed (mock) — SMS receipt QR sent. Synthetic, no real money moved.')} className="btn-primary w-full mt-4">Confirm booking (mock SM→)</button>
                 <p className="text-[11px] text-muted mt-2 leading-relaxed">Booking generates SMS receipt with lot QR. Cancel before 24h free. Synthetic payment — no real money moved. Clearly labelled.</p>
               </div>
             </div>

@@ -84,43 +84,36 @@ export const Observatory: React.FC = ()=>{
             </div>
           </div>
 
-          <div className="relative bg-[#FFFEF6] h-[620px] overflow-hidden">
-            {/* Subtle grid */}
-            <div className="absolute inset-0 opacity-[0.06] bg-[linear-gradient(to_right,#0E3B26_1px,transparent_1px),linear-gradient(to_bottom,#0E3B26_1px,transparent_1px)] bg-[size:28px_28px]"/>
+          <div className="relative bg-[#FFFEF6] h-[640px] overflow-hidden rounded-b-[16px]">
+            {/* Beautiful Bangladesh PNG map — user provided pngwing.com (4).png */}
+            <img src="/bd-map.png" alt="Bangladesh Division Map" className="absolute inset-0 w-full h-full object-contain p-6 opacity-[0.92]"/>
+            {/* Soft overlay to make dots visible */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#FFFEF6]/20 via-transparent to-transparent pointer-events-none"/>
+            {/* Subtle grid for professional look */}
+            <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(to_right,#0E3B26_1px,transparent_1px),linear-gradient(to_bottom,#0E3B26_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none"/>
+
             <svg viewBox="0 0 400 560" className="absolute inset-0 w-full h-full">
-              <defs>
-                <radialGradient id="bdFill" cx="50%" cy="40%" r="70%"><stop offset="0%" stopColor="#E8F5E9"/><stop offset="100%" stopColor="#FFF8E1"/></radialGradient>
-                <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="12" floodOpacity="0.08"/></filter>
-              </defs>
-
-              {/* Bangladesh outline */}
-              <path d={borderPath} fill="url(#bdFill)" stroke="#1E7A46" strokeWidth={1.4} strokeOpacity={0.28} filter="url(#shadow)"/>
-
-              {/* Divisions soft blobs */}
+              {/* Division labels overlay for reference */}
               {DIVISIONS.map(d=>{
                 const {x,y}=project(d.lng,d.lat);
-                return <g key={d.name}><circle cx={x} cy={y} r={38} fill={d.color} opacity={0.45}/><text x={x} y={y} textAnchor="middle" fontSize={9} fontWeight={600} fill="#5A6B61" opacity={0.6}>{d.name}</text></g>
+                return <text key={d.name} x={x} y={y} textAnchor="middle" fontSize={8} fontWeight={700} fill="#0E3B26" opacity={0.18} className="pointer-events-none select-none">{d.name.toUpperCase()}</text>
               })}
 
-              {/* State lines faint */}
-              <path d={borderPath} fill="none" stroke="#DDD9C8" strokeDasharray="5 7" strokeWidth={0.7} opacity={0.5}/>
-
-              {/* Upazila dots — beautiful with pulse for glut */}
+              {/* Upazila dots — beautiful with pulse, now on top of real BD map PNG */}
               <AnimatePresence>
                 {filtered.map(u=>{
                   const {x,y}=project(u.lng,u.lat);
                   const isSel = u.id===selected?.id;
                   const isHover = u.id===hoverId;
                   const color = u.status==='glut'?'#D9593B': u.status==='balanced'?'#1E7A46':'#D4A000';
-                  const base = 5 + u.supplyIndex*3.5;
-                  const size = base + (isSel||isHover?4:0) + (week%4)*0.3;
+                  const base = 6 + u.supplyIndex*3.8;
+                  const size = base + (isSel||isHover?5:0) + (week%4)*0.3;
                   return (
                     <g key={u.id} onMouseEnter={()=>setHoverId(u.id)} onMouseLeave={()=>setHoverId(null)} onClick={()=>setSelectedId(u.id)} className="cursor-pointer">
-                      {u.status==='glut' && <circle cx={x} cy={y} r={size+10} fill={color} opacity={0.12} className="animate-pulse"/>}
-                      {isSel && <motion.circle initial={{r:0}} animate={{r:size+14}} cx={x} cy={y} fill={color} opacity={0.15}/>}
-                      <motion.circle initial={{scale:0}} animate={{scale:1}} exit={{scale:0}} transition={{type:"spring", stiffness:320, damping:24, delay:Math.random()*0.15}} cx={x} cy={y} r={size} fill={color} stroke="white" strokeWidth={2} style={{filter: isSel?'drop-shadow(0 2px 6px rgba(0,0,0,0.18))':undefined}}/>
-                      {/* White inner dot for selected */}
-                      {isSel && <circle cx={x} cy={y} r={2.2} fill="white"/>}
+                      {u.status==='glut' && <circle cx={x} cy={y} r={size+12} fill={color} opacity={0.18} className="animate-pulse"/>}
+                      {isSel && <motion.circle initial={{r:0}} animate={{r:size+16}} cx={x} cy={y} fill={color} opacity={0.20}/>}
+                      <motion.circle initial={{scale:0}} animate={{scale:1}} exit={{scale:0}} transition={{type:"spring", stiffness:340, damping:22, delay:Math.random()*0.12}} cx={x} cy={y} r={size} fill={color} stroke="white" strokeWidth={2.5} style={{filter: isSel?'drop-shadow(0 3px 8px rgba(0,0,0,0.22))':'drop-shadow(0 1px 3px rgba(0,0,0,0.18))'}}/>
+                      {isSel && <circle cx={x} cy={y} r={2.6} fill="white"/>}
                     </g>
                   );
                 })}

@@ -4,12 +4,12 @@ import { Chip, Card, SectionTitle, StatCard } from '../components/ui';
 export const Impact: React.FC = () => {
   return (
     <div className="section-pad py-8">
-      <div className="flex flex-wrap justify-between gap-4">
+      <div className="flex flex-wrap justify-between gap-4 items-start">
         <SectionTitle kicker="Impact" title="প্রমাণ — কী লাভ হলো যদি সমন্বয় হয়?" subtitle="All metrics synthetic, from SIM_SERIES 12.4k agents. Transparent methods, backend contracts, AI disclosure. For Phase 2 connect real DAE, BBS, BMD data." />
-        <div className="flex gap-2">
-          <Chip variant="synthetic">IMPACT mock</Chip>
-          <Chip variant="simulation">12.4k agents, 8 upazilas</Chip>
-          <Chip variant="ai">AI disclosure included</Chip>
+        <div className="grid grid-cols-3 gap-2">
+          <div className="bg-[#EFF6FF] border border-dashed border-[#93C5FD]/50 rounded-[12px] px-3 py-2.5 text-center shadow-sm"><p className="text-[10px] font-bold uppercase text-[#1D4ED8]">IMPACT</p><p className="text-[11px] font-semibold text-[#1E40AF] mt-0.5">Synthetic mock</p></div>
+          <div className="bg-[#F5F3FF] border border-[#C4B5FD]/40 rounded-full px-3 py-2.5 text-center shadow-[0_2px_10px_rgba(91,91,240,0.12)]"><p className="text-[10px] font-bold uppercase text-[#5B5BF0]">Simulation</p><p className="text-[11px] font-semibold text-[#4338CA]">12.4k agents, 8 upazilas</p></div>
+          <div className="bg-gradient-to-br from-purple-50 to-indigo-50 border border-purple-200/60 rounded-[10px_20px_10px_20px] px-3 py-2.5 text-center shadow-sm"><p className="text-[10px] font-bold uppercase text-purple-700">AI</p><p className="text-[11px] font-semibold text-purple-800">Disclosure included</p></div>
         </div>
       </div>
 

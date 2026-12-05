@@ -32,11 +32,11 @@ export const Lots: React.FC = () => {
 
   return (
     <div className="section-pad py-8">
-      <div className="flex flex-wrap justify-between gap-4">
+      <div className="flex flex-wrap justify-between gap-4 items-start">
         <SectionTitle kicker="Lots & Match" title="ক্রেট থেকে লট, লট থেকে ম্যাচ — স্বচ্ছ হিসাব" subtitle="Build pooled lots from smallholder crates, match to buyers, see price trail. Cost pooling cuts transport 40%. All synthetic." />
         <div className="flex gap-2">
-          <Chip variant="synthetic">LOT_CRATES mock</Chip>
-          <Chip variant="simulation">Match engine mock</Chip>
+          <div className="bg-white border border-black/5 rounded-[10px] px-3 py-1.5 text-[11px] font-semibold shadow-sm flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-sky-500"/>LOT_CRATES · 5 crates</div>
+          <div className="bg-[#F5F3FF] border border-violet-200 rounded-full px-3 py-1.5 text-[11px] font-semibold text-violet-700 shadow-sm">Match engine · 92% fit</div>
         </div>
       </div>
 
@@ -135,7 +135,7 @@ export const Lots: React.FC = () => {
             <p className="font-semibold">Farmer keeps 48% of final (vs 32% naive)</p>
             <p className="text-muted mt-1">Without pooling, transport alone was Tk 6/kg single. Pooled TRK-042: Tk 3.5/kg. Without coordination farmer got Tk 18/kg, now Tk 28/kg floor because divert + storage holds price.</p>
           </div>
-          <button className="btn-primary w-full mt-4">Generate invoice (mock) →</button>
+           <button onClick={()=>alert(`Invoice LOT-042 generated — ${totalKg}kg, Tk ${PRICE_TRAIL[PRICE_TRAIL.length-1].pricePerKg}/kg final. Mock, synthetic.`)} className="btn-primary w-full mt-4">Generate invoice (mock) →</button>
         </Card>
       </div>
     </div>

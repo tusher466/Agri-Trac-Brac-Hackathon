@@ -120,27 +120,47 @@ export const CropClock: React.FC = ()=>{
         </div>
       </div>
 
-      {/* TODAY IN CLOCK — positioned BELOW, never covering clock or labels */}
-      <motion.div initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{duration:0.6, delay:0.5, ease:[0.22,1,0.36,1]}} className="mt-10 mx-auto md:mx-0 w-full md:w-[360px] bg-white rounded-[16px] shadow-[0_12px_32px_rgba(14,59,38,0.14),0_0_0_1px_rgba(0,0,0,0.05)] border border-black/[0.06] p-4 relative z-10 overflow-visible">
-        <div className="flex items-center justify-between">
-          <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-muted">TODAY IN CLOCK</p>
-          <span className="flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-growth/10 border border-growth/20 text-growth font-semibold"><span className="w-1.5 h-1.5 rounded-full bg-growth animate-pulse"/>Live {shortTime}</span>
+      {/* TODAY IN CLOCK — properly aligned, beautiful, detailed — never covers clock */}
+      <motion.div initial={{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:0.7, delay:0.5, ease:[0.22,1,0.36,1]}} className="mt-12 mx-auto md:mx-0 w-full md:w-[380px] bg-white rounded-[18px] shadow-[0_16px_40px_rgba(14,59,38,0.12),0_0_0_1px_rgba(0,0,0,0.06)] border border-black/[0.06] overflow-visible relative z-10">
+        {/* Header */}
+        <div className="px-5 pt-4 flex items-center justify-between">
+          <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-muted">TODAY IN CLOCK</p>
+          <span className="flex items-center gap-1.5 text-[10px] px-2.5 py-1 rounded-full bg-[#ECFDF5] border border-[#6EE7B7]/30 text-[#065F46] font-semibold shadow-sm"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"/>Live {shortTime}</span>
         </div>
-        <p className="font-display font-bold text-[17px] leading-tight mt-2 text-ink">পেঁয়াজ রোপণ শেষ, সরিষা শুরু</p>
-        <p className="text-[12px] text-muted mt-1 leading-snug">Week {week} · Soil loam · Water low — <span className="font-semibold text-ink">Mustard optimal</span>, Onion glut risk {'>'} 1.42x</p>
-        <div className="flex gap-2 mt-3">
-          <span className="px-2.5 py-1 rounded-full border border-glut/20 bg-glut/5 text-glut text-[11px] font-semibold">Glut risk: Onion</span>
-          <span className="px-2.5 py-1 rounded-full border border-growth/20 bg-growth/5 text-growth text-[11px] font-semibold">Safe: Mustard</span>
+        {/* Title */}
+        <div className="px-5 mt-3">
+          <p className="font-display font-[800] text-[19px] leading-[1.15] text-ink tracking-tight">পেঁয়াজ রোপণ শেষ, সরিষা শুরু</p>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            <div className="bg-[#F6F4EC] rounded-[10px] border border-black/5 p-2.5"><p className="text-[9px] uppercase tracking-wide text-muted font-bold">Week</p><p className="text-[13px] font-bold mt-0.5">{week} · {Math.round((doy/365)*100)}%</p><p className="text-[10px] text-muted">Day {doy}/365</p></div>
+            <div className="bg-[#F6F4EC] rounded-[10px] border border-black/5 p-2.5"><p className="text-[9px] uppercase tracking-wide text-muted font-bold">Soil</p><p className="text-[13px] font-bold mt-0.5">Loam</p><p className="text-[10px] text-muted">দোআঁশ · Low water</p></div>
+            <div className="bg-[#FFFBEB] rounded-[10px] border border-amber-200/60 p-2.5"><p className="text-[9px] uppercase tracking-wide text-amber-700 font-bold">Optimal</p><p className="text-[13px] font-bold mt-0.5 text-amber-900">Mustard</p><p className="text-[10px] text-amber-700">75 days</p></div>
+          </div>
+          <p className="text-[12px] text-muted mt-3 leading-relaxed">Water low — <span className="font-semibold text-ink bg-growth/10 px-1.5 py-0.5 rounded">Mustard optimal</span>, Onion glut risk <span className="font-semibold text-glut bg-glut/10 px-1.5 py-0.5 rounded">{'>'}1.42x</span></p>
+          <div className="flex gap-2 mt-3.5">
+            <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#FECACA] bg-[#FFF1F1] text-[#D9593B] text-[11px] font-bold shadow-sm">▲ Glut risk: Onion</span>
+            <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] text-[11px] font-bold shadow-sm">● Safe: Mustard</span>
+          </div>
         </div>
+        {/* Progress */}
+        <div className="px-5 mt-4">
+          <div className="h-1.5 bg-[#F6F4EC] rounded-full overflow-hidden"><motion.div initial={{width:0}} animate={{width:`${(doy/365)*100}%`}} transition={{duration:1.2, ease:[0.22,1,0.36,1]}} className="h-full bg-gradient-to-r from-primary to-harvest rounded-full"/></div>
+          <div className="flex justify-between text-[10px] text-muted mt-1.5 font-mono"><span>Jan 01</span><span className="font-bold text-ink">Today {Math.round((doy/365)*100)}%</span><span>Dec 31</span></div>
+        </div>
+        <div className="h-px bg-black/5 mt-4"/>
+        <div className="px-5 py-3 flex items-center justify-between text-[10px] text-muted"><span>Soil loam · Water low · Mock</span><span className="font-mono font-bold">Live 00:{String(now.getSeconds()).padStart(2,'0')}</span></div>
       </motion.div>
 
-      {/* Legend — clean, below card */}
-      <div className="mt-4 md:mt-4 flex flex-wrap gap-1.5 justify-center md:justify-start">
-        {CROPS.map(c=>(
-          <button key={c.id} onClick={()=>setActiveId(c.id)} className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-medium transition-all duration-300 ${activeId===c.id?'bg-ink text-white border-ink shadow':'bg-white border-black/10 text-muted hover:border-black/15'}`}>
-            <span className="w-2 h-2 rounded-full" style={{background:c.color}}/>{c.icon} {c.nameBn}
-          </button>
-        ))}
+      {/* Legend — properly aligned, beautiful, no overlap */}
+      <div className="mt-5 flex flex-wrap gap-2 justify-center md:justify-start items-center">
+        <p className="text-[10px] font-bold tracking-widest uppercase text-muted mr-1">Crops:</p>
+        {CROPS.map(c=>{
+          const active = activeId===c.id;
+          return (
+            <button key={c.id} onClick={()=>setActiveId(c.id)} className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[12px] font-medium transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${active?'bg-[#0E3B26] text-white border-[#0E3B26] shadow-[0_4px_12px_rgba(14,59,38,0.24)] scale-[1.02]':'bg-white border-black/10 text-muted hover:border-black/20 hover:bg-[#FFFEF8] shadow-sm'}`}>
+              <span className="w-2 h-2 rounded-full" style={{background:c.color}}/><span>{c.icon}</span><span className="font-semibold">{c.nameBn}</span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
