@@ -120,8 +120,8 @@ export const CropClock: React.FC = ()=>{
         </div>
       </div>
 
-      {/* TODAY IN CLOCK — positioned BELOW, no overlap with clock */}
-      <motion.div initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{duration:0.6, delay:0.5, ease:[0.22,1,0.36,1]}} className="mt-6 mx-auto md:mx-0 md:absolute md:-bottom-2 md:-left-6 w-full md:w-[340px] bg-white rounded-[16px] shadow-[0_8px_24px_rgba(14,59,38,0.12),0_0_0_1px_rgba(0,0,0,0.04)] border border-black/5 p-4">
+      {/* TODAY IN CLOCK — positioned BELOW, never covering clock or labels */}
+      <motion.div initial={{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{duration:0.6, delay:0.5, ease:[0.22,1,0.36,1]}} className="mt-10 mx-auto md:mx-0 w-full md:w-[360px] bg-white rounded-[16px] shadow-[0_12px_32px_rgba(14,59,38,0.14),0_0_0_1px_rgba(0,0,0,0.05)] border border-black/[0.06] p-4 relative z-10 overflow-visible">
         <div className="flex items-center justify-between">
           <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-muted">TODAY IN CLOCK</p>
           <span className="flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-growth/10 border border-growth/20 text-growth font-semibold"><span className="w-1.5 h-1.5 rounded-full bg-growth animate-pulse"/>Live {shortTime}</span>
