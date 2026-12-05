@@ -84,9 +84,9 @@ export const Observatory: React.FC = ()=>{
             </div>
           </div>
 
-          <div className="relative bg-[#FFFEF6] h-[640px] overflow-hidden rounded-b-[16px]">
-            {/* Beautiful Bangladesh PNG map — cleaned duplicate city names, original divisions single label */}
-            <img src="/bd-map-clean.png" alt="Bangladesh Division Map single label" className="absolute inset-0 w-full h-full object-contain p-4 opacity-[0.95]"/>
+          <div className="relative bg-[#F6FFF8] h-[680px] overflow-hidden rounded-b-[16px]">
+            {/* New detailed Bangladesh upazila map — pngwing.com (3).png — realistic boundaries */}
+            <img src="/bd-map-new.png" alt="Bangladesh detailed upazila map original" className="absolute inset-0 w-full h-full object-contain p-3 opacity-[0.90]"/>
             {/* Soft overlay to make dots visible */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#FFFEF6]/20 via-transparent to-transparent pointer-events-none"/>
             {/* Subtle grid for professional look */}

@@ -88,8 +88,8 @@ export const Storage: React.FC = () => {
             <p className="font-display font-bold text-[15px]">Bangladesh — Cold storage network (original map)</p>
             <div className="flex gap-2 text-[11px]"><span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#0E3B26] border-2 border-white shadow"/>Cold storage</span><span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#F2A900] border-2 border-white shadow"/>Lot-042</span></div>
           </div>
-          <div className="relative bg-[#FFFEF6] h-[480px] overflow-hidden">
-            <img src="/bd-map-clean.png" alt="Bangladesh map original cleaned" className="absolute inset-0 w-full h-full object-contain p-4 opacity-[0.92]"/>
+          <div className="relative bg-[#F6FFFE] h-[520px] overflow-hidden">
+            <img src="/bd-map-new.png" alt="Bangladesh detailed upazila map — new" className="absolute inset-0 w-full h-full object-contain p-3 opacity-[0.88]"/>
             <div className="absolute inset-0 bg-gradient-to-t from-[#FFFEF6]/30 via-transparent to-transparent pointer-events-none"/>
             <svg viewBox="0 0 400 560" className="absolute inset-0 w-full h-full">
               {STORAGE_LIST.map((s) => {

@@ -37,6 +37,17 @@ export const UPAZILA_MOCK: UpazilaDatum[] = [
   {id:'narsingdi_sadar',name:'Narsingdi Sadar',district:'Narsingdi',division:'Dhaka',lat:23.92,lng:90.71,acreage:2600,demand:3000,supplyIndex:0.87,status:'shortage',predictedPriceChange:12,crop:'potato'},
   {id:'kurigram_sadar',name:'Kurigram Sadar',district:'Kurigram',division:'Rangpur',lat:25.81,lng:89.63,acreage:2800,demand:2700,supplyIndex:1.06,status:'balanced',predictedPriceChange:-3,crop:'mustard'},
   {id:'gaibandha_sadar',name:'Gaibandha Sadar',district:'Gaibandha',division:'Rangpur',lat:25.32,lng:89.54,acreage:3000,demand:2800,supplyIndex:1.19,status:'glut',predictedPriceChange:-16,crop:'onion'},
+  // Additional realistic expansion – more divisions, more crops
+  {id:'lalmonirhat_sadar',name:'Lalmonirhat Sadar',district:'Lalmonirhat',division:'Rangpur',lat:26.0,lng:89.45,acreage:2200,demand:2400,supplyIndex:0.92,status:'balanced',predictedPriceChange:5,crop:'potato'},
+  {id:'naogaon_sadar',name:'Naogaon Sadar',district:'Naogaon',division:'Rajshahi',lat:24.82,lng:88.94,acreage:3400,demand:3000,supplyIndex:1.28,status:'glut',predictedPriceChange:-20,crop:'potato'},
+  {id:'chapainawabganj_sadar',name:'Chapainawabganj Sadar',district:'Chapainawabganj',division:'Rajshahi',lat:24.59,lng:88.27,acreage:2600,demand:2700,supplyIndex:0.96,status:'balanced',predictedPriceChange:2,crop:'mustard'},
+  {id:'manikganj_sadar',name:'Manikganj Sadar',district:'Manikganj',division:'Dhaka',lat:23.86,lng:90.0,acreage:2800,demand:2900,supplyIndex:0.99,status:'balanced',predictedPriceChange:1,crop:'rice_boro'},
+  {id:'gopalganj_sadar',name:'Gopalganj Sadar',district:'Gopalganj',division:'Dhaka',lat:23.0,lng:89.82,acreage:2000,demand:2600,supplyIndex:0.77,status:'shortage',predictedPriceChange:21,crop:'lentil'},
+  {id:'bagerhat_sadar',name:'Bagerhat Sadar',district:'Bagerhat',division:'Khulna',lat:22.65,lng:89.79,acreage:2300,demand:2800,supplyIndex:0.82,status:'shortage',predictedPriceChange:17,crop:'chilli'},
+  {id:'patuakhali_sadar',name:'Patuakhali Sadar',district:'Patuakhali',division:'Barishal',lat:22.35,lng:90.32,acreage:1900,demand:2500,supplyIndex:0.76,status:'shortage',predictedPriceChange:23,crop:'brinjal'},
+  {id:'habiganj_sadar',name:'Habiganj Sadar',district:'Habiganj',division:'Sylhet',lat:24.37,lng:91.41,acreage:2100,demand:2600,supplyIndex:0.81,status:'shortage',predictedPriceChange:18,crop:'rice_boro'},
+  {id:'feni_sadar',name:'Feni Sadar',district:'Feni',division:'Chattogram',lat:23.01,lng:91.39,acreage:2500,demand:2900,supplyIndex:0.86,status:'balanced',predictedPriceChange:9,crop:'mustard'},
+  {id:'jamalpur_sadar',name:'Jamalpur Sadar',district:'Jamalpur',division:'Mymensingh',lat:24.92,lng:89.94,acreage:3000,demand:3100,supplyIndex:1.03,status:'balanced',predictedPriceChange:-2,crop:'rice_boro'},
 ];
 export const PRICE_FAN_ONION: PricePoint[] = [
   {week:'W-2',p10:38,p50:44,p90:51,actual:45},{week:'W-1',p10:36,p50:42,p90:48,actual:41},{week:'W0',p10:34,p50:40,p90:46,actual:39},
@@ -67,6 +78,7 @@ export const SIM_SERIES: SimSeries[] = Array.from({length:20},(_,i)=>{
 export const LOT_CRATES: LotCrate[] = [
   {id:'c1',crop:'onion',kg:85,grade:'A',farmer:'Abdul Karim'},{id:'c2',crop:'onion',kg:90,grade:'A',farmer:'Shahida Begum'},{id:'c3',crop:'onion',kg:70,grade:'B',farmer:'Rokeya'},{id:'c4',crop:'onion',kg:95,grade:'A',farmer:'Karim Uddin'},{id:'c5',crop:'onion',kg:60,grade:'B',farmer:'Abdul Karim'},
   {id:'c6',crop:'onion',kg:75,grade:'A',farmer:'Ayesha'},{id:'c7',crop:'mustard',kg:80,grade:'A',farmer:'Karim'},{id:'c8',crop:'potato',kg:110,grade:'B',farmer:'Rahim'},
+  {id:'c9',crop:'potato',kg:95,grade:'A',farmer:'Jamal'},{id:'c10',crop:'tomato',kg:65,grade:'A',farmer:'Shahida Begum'},{id:'c11',crop:'mustard',kg:70,grade:'B',farmer:'Rokeya'},{id:'c12',crop:'onion',kg:88,grade:'A',farmer:'Latif'},
 ];
 export const STORAGE_LIST: StorageFacility[] = [
   {id:'s1',name:'Munshiganj Cold Storage Ltd',district:'Munshiganj',lat:23.55,lng:90.53,capacityT:3000,usedT:2100,ratePerTonDay:12,crops:['potato','onion','tomato']},
@@ -79,6 +91,11 @@ export const STORAGE_LIST: StorageFacility[] = [
   {id:'s8',name:'Chattogram Port Cold Chain',district:'Chattogram',lat:22.35,lng:91.80,capacityT:5000,usedT:3200,ratePerTonDay:14,crops:['potato','chilli','tomato']},
   {id:'s9',name:'Sylhet Haor Cold Storage',district:'Sylhet',lat:24.89,lng:91.87,capacityT:1800,usedT:600,ratePerTonDay:13,crops:['rice_boro','tomato']},
   {id:'s10',name:'Khulna Sundarban Cold Chain',district:'Khulna',lat:22.82,lng:89.55,capacityT:2400,usedT:1700,ratePerTonDay:12,crops:['brinjal','chilli']},
+  {id:'s11',name:'Dinajpur Potato Keep',district:'Dinajpur',lat:25.63,lng:88.65,capacityT:2800,usedT:2100,ratePerTonDay:10,crops:['potato','mustard']},
+  {id:'s12',name:'Narsingdi Fresh Cold Chain',district:'Narsingdi',lat:23.92,lng:90.71,capacityT:1900,usedT:1100,ratePerTonDay:11,crops:['potato','tomato']},
+  {id:'s13',name:'Cumilla Golden Cold Storage',district:'Cumilla',lat:23.46,lng:91.18,capacityT:2600,usedT:1900,ratePerTonDay:12,crops:['potato','onion','mustard']},
+  {id:'s14',name:'Coxs Bazar Coastal Storage',district:"Cox's Bazar",lat:21.43,lng:91.99,capacityT:1600,usedT:500,ratePerTonDay:15,crops:['chilli','brinjal']},
+  {id:'s15',name:'Pabna Sadar Himghar',district:'Pabna',lat:24.01,lng:89.22,capacityT:2200,usedT:1650,ratePerTonDay:11,crops:['onion','potato','mustard']},
 ];
 export const PRICE_TRAIL: TrailStage[] = [
   {stage:'Farm Gate',pricePerKg:28,margin:0,actor:'Abdul Karim (Farmer)',location:'Faridpur Sadar'},
