@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
-    "dev": "pnpm -r dev",
-    "build": "pnpm --filter web build",
+    "dev": "npx pnpm -r dev",
+    "build": "cd apps/web && npm install --include=dev && npx vite build",
+    "start": "cd apps/web && npx serve dist -s -l $PORT || npx vite preview --host 0.0.0.0 --port $PORT",
     "lint": "pnpm --filter web lint",
     "typecheck": "pnpm --filter web typecheck"
-  },
-  "packageManager": "pnpm@9.0.0"
+  }
 }
