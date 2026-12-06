@@ -1,0 +1,33 @@
+# Render deploy config for FosolGhori static frontend
+# Docs: https://render.com/docs/yaml-spec , https://render.com/docs/static-sites
+services:
+  - type: web
+    name: fosolghori-web
+    env: static
+    buildCommand: pnpm install && pnpm --filter web build
+    staticPublishPath: apps/web/dist
+    # SPA fallback — all routes to index.html for client-side routing
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    # Headers for performance + caching
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.0
+      - key: PNPM_VERSION
+        value: 9.0.0
+      - key: VITE_APP_VERSION
+        value: 0.1.0-phase1
+      - key: VITE_SYNTHETIC_DATA
+        value: true
