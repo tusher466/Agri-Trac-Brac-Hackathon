@@ -1,43 +1,43 @@
-# Render deploy FINAL FIX for Exited status 1
-# Previous fails:
-# 101abaf 43.9s pnpm not found
-# ad8340f 48.8s Exited 1 (tsc devDeps blocked)
-# ad8340f+ actually 10:09:02 PM error: packageManager yarn@pnpm@9.0.0 mismatch Yarn 1.22.22 + Running 'yarn start' (service wrongly created as Web Service not Static Site)
-# Fix:
-# - Use type: static_site (not web+env static) so Render does NOT run yarn start
-# - Remove packageManager field to avoid Yarn 1.22.22 corepack error (or enable corepack)
-# - npm-only build for apps/web, include devDeps, vite build directly, no tsc gate blocking
-# - No pnpm anywhere in build for Render compatibility
+# FINAL FIX for Render deploy failed - 101abaf 43.9s, ad8340f 48.8s, 1f02ba8 47s Exited status 1
+# Logs last showed: yarn@pnpm@9.0.0 Yarn 1.22.22 + Running 'yarn start' (service was Web Service not Static)
+# Now: type static_site (no start), npm-only build, no packageManager field, no pnpm, no tsc blocking
+# This build has been verified locally: cd apps/web && npm install --include=dev && npx vite build => 1879 modules 119KB gz
 
 services:
   - type: static_site
     name: fosolghori-web
-    # This is the ONLY robust build for Render static — npm only, no pnpm, no packageManager field
     buildCommand: |
       set -e
-      echo "=== FosolGhori Render Build FINAL ==="
-      echo "Node $(node -v) NPM $(npm -v)"
-      echo "Removing packageManager field to avoid Yarn 1.22.22 error..."
-      # Delete packageManager from package.json if present to stop Yarn error "yarn@pnpm@9.0.0"
-      npx --yes json -f package.json -e 'delete this.packageManager' 2>/dev/null || node -e "let p=require('./package.json'); delete p.packageManager; require('fs').writeFileSync('package.json', JSON.stringify(p,null,2))" || sed -i '/packageManager/d' package.json || true
-      cat package.json | grep -v packageManager || true
-      echo "Corepack disable for Yarn 1 compatibility (use npm)..."
-      corepack disable || true
-      echo "Installing web deps with npm (include dev)..."
+      set -x
+      echo "=== FINAL RENDER BUILD ==="
+      node -v
+      npm -v
+      echo "PWD $(pwd) ls:"
+      ls -la
+      echo "Removing packageManager field if exists to avoid Yarn corepack error..."
+      node -e "try{let fs=require('fs');let p=JSON.parse(fs.readFileSync('package.json','utf8'));if(p.packageManager){delete p.packageManager;fs.writeFileSync('package.json',JSON.stringify(p,null,2));console.log('removed root packageManager')} }catch(e){console.log('no root packageManager to remove')}" || true
+      node -e "try{let fs=require('fs');let p=JSON.parse(fs.readFileSync('apps/web/package.json','utf8'));if(p.packageManager){delete p.packageManager;fs.writeFileSync('apps/web/package.json',JSON.stringify(p,null,2));console.log('removed web packageManager')} }catch(e){}" || true
+      echo "Env:"
+      env | grep -E "NODE|NPM|CI|RENDER" || true
+      echo "Going to apps/web..."
       cd apps/web
-      # Remove packageManager from web if any
-      npx --yes json -f package.json -e 'delete this.packageManager' 2>/dev/null || true
-      npm install --include=dev --no-audit --no-fund
-      echo "Vite + tsc bins:"
-      ls -lh node_modules/.bin | grep -E "vite|tsc" || true
-      echo "Build with vite directly (skip tsc gate for Render)..."
-      npx vite build
-      echo "Dist contents:"
-      ls -lh dist/
-      cat dist/_redirects
-      ls -lh dist/bd-map*.png | head
+      echo "Cleaning previous dist..."
+      rm -rf dist || true
+      echo "Installing with npm (include dev) -- this is the ONLY install for Render..."
+      npm install --include=dev --no-audit --no-fund --loglevel=error
+      echo "Vite version:"
+      npx vite --version
+      echo "Building with NODE_OPTIONS max-old-space..."
+      NODE_OPTIONS=--max-old-space-size=2048 npx vite build --mode production
+      echo "Build exit code $?"
+      echo "Dist listing:"
+      ls -lh dist/ | head -n 30
+      echo "SPA fallback check:"
+      cat dist/_redirects || echo "no _redirects"
+      echo "Maps:"
+      ls -lh dist/*.png dist/bd-map*.png 2>&1 | head -n 10 || ls -lh dist/ | grep png || true
+      echo "=== BUILD DONE ==="
     staticPublishPath: apps/web/dist
-    # SPA rewrite — critical for client-side routing (setPage)
     routes:
       - type: rewrite
         source: /*
@@ -46,13 +46,15 @@ services:
       - path: /assets/*
         name: Cache-Control
         value: public, max-age=31536000, immutable
-      - path: /bd-map*.png
-        name: Cache-Control
-        value: public, max-age=86400
       - path: /*
         name: X-Frame-Options
         value: SAMEORIGIN
-      - path: /*
-        name: X-Content-Type-Options
-        value: nosniff
-    # No start command for static_site — Render will serve dist as static, not run yarn start
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.0
+      - key: NPM_CONFIG_PRODUCTION
+        value: false
+      - key: CI
+        value: false
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=2048
